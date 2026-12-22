@@ -1,335 +1,335 @@
-[English version](README.en.md) · [Word 버전 (.docx)](docx/rag-week1-blog-en.docx) · 계정·리소스 식별자는 마스킹했습니다.
+[Korean version](README.ko.md) · [Word version (.docx)](docx/rag-week1-blog-en.docx) · Account and resource identifiers are masked.
 
-# RAG 1주차 실습: 검색 품질을 숫자로 재기
+# RAG Week 1: Measuring Retrieval Quality
 
-알리바바 클라우드 Model Studio에 영어 공개 문서 39건을 넣고, 한국어와 영어 질문 40개로 검색 설정 16가지를 비교한 기록입니다.
+39 public English documents went into Alibaba Cloud Model Studio, and 40 Korean and English questions were used to compare 16 retrieval settings.
 
-2026-12-18 · 실습 리전 ap-southeast-1 · 준비부터 앱까지 직접 실행한 실습 노트
+2026-12-18 · region ap-southeast-1 · a hands-on note, from setup to a working app
 
-![screenshots/fig_cover.png](screenshots/fig_cover.png)
+![screenshots_en/fig_cover.png](screenshots_en/fig_cover.png)
 
-## 목차
+## Contents
 
-- [들어가며](#들어가며)
-- [실습 환경과 구조](#실습-환경과-구조)
-- [코퍼스 만들기](#코퍼스-만들기)
-- [막힌 곳과 우회](#막힌-곳과-우회)
-- [검색 품질 측정하기](#검색-품질-측정하기)
-  - [청크 크기 A/B](#청크-크기-ab)
-  - [한국어 질문과 영어 질문](#한국어-질문과-영어-질문)
-  - [임계값을 올리면 생기는 일](#임계값을-올리면-생기는-일)
-  - [못 맞힌 질문 보기](#못-맞힌-질문-보기)
-- [직접 만든 벡터 파이프라인과 비교](#직접-만든-벡터-파이프라인과-비교)
-- [검색 결과로 답변하는 앱](#검색-결과로-답변하는-앱)
-- [콘솔 화면](#콘솔-화면)
-- [정리하며](#정리하며)
-- [부록: 재현 명령](#부록-재현-명령)
+- [Introduction](#introduction)
+- [Environment and architecture](#environment-and-architecture)
+- [Building the corpus](#building-the-corpus)
+- [Where it broke, and the workarounds](#where-it-broke-and-the-workarounds)
+- [Measuring retrieval quality](#measuring-retrieval-quality)
+  - [Chunk size A/B](#chunk-size-ab)
+  - [Korean vs English questions](#korean-vs-english-questions)
+  - [Raising the score threshold](#raising-the-score-threshold)
+  - [Looking at the misses](#looking-at-the-misses)
+- [A hand-rolled vector pipeline](#a-hand-rolled-vector-pipeline)
+- [An app that answers from retrieved context](#an-app-that-answers-from-retrieved-context)
+- [Console screenshots](#console-screenshots)
+- [Wrap-up](#wrap-up)
+- [Appendix: reproduce it](#appendix-reproduce-it)
 
-## 들어가며
+## Introduction
 
-RAG는 만들어 보는 것과 잘 만드는 것의 차이가 아주 큽니다. 문서를 넣고 질문하면 그럴듯한 답이 나오지만, 그 답이 문서를 제대로 찾은 결과인지 아무도 모르면 개선할 수 없습니다. 그래서 이번 주 실습의 목표는 “지식베이스를 만들었다”가 아니라 “어떤 설정이 검색 품질을 올리는지 숫자로 말할 수 있다”였습니다.
+There is a large gap between building a RAG system and building a good one. You load documents, ask a question, and get a plausible answer — but if nobody knows whether that answer came from the right document, there is nothing to improve. So the goal for this week was not “I created a knowledge base” but “I can say, with numbers, which settings improve retrieval.”
 
-한국에서는 RAG나 파인튜닝, 에이전트 구축을 손으로 해볼 기회가 많지 않습니다. 그래서 먼저 로드맵을 짜고, 1주차인 RAG부터 직접 돌렸습니다. 한 주 동안 한 일은 단순합니다. 영어 공개 문서 39건을 모아 지식베이스 세 개를 만들고, 질문 40개와 정답 문서를 고정한 뒤, 청크 크기·후보 수·리랭크·임계값을 바꿔 가며 recall@k를 쟀습니다. 마지막에는 검색 결과를 그대로 답변에 쓰는 스트리밍 앱까지 붙였습니다.
+In Korea there are not many chances to try RAG, fine-tuning, or agent building hands-on. So I drew up a roadmap and started with week 1, RAG. The work itself was simple: collect 39 public documents, build three knowledge bases, fix 40 questions and their gold documents, then vary chunk size, candidate count, reranking, and thresholds while measuring recall@k. At the end I attached a streaming app that answers directly from the retrieved context.
 
-이 글은 그 과정을 그대로 옮긴 기록입니다. 중간에 막혔던 지점과 우회한 방법, 그리고 숫자로 확인한 것들을 함께 적었습니다.
+This post is the record of that process, including the places where it broke and how I worked around them.
 
-*그림 1. 1주차 실습 전체 흐름*
+*Figure 1. The week-1 flow*
 
-![그림 1. 1주차 실습 전체 흐름](screenshots/fig_roadmap.png)
+![Figure 1. The week-1 flow](screenshots_en/fig_roadmap.png)
 
-## 실습 환경과 구조
+## Environment and architecture
 
-실습은 알리바바 클라우드 글로벌 사이트의 Model Studio에서 했습니다. 리전은 ap-southeast-1(싱가포르)이고, 워크스페이스 하나를 따로 만들어 그 안에서 모든 작업을 했습니다. 문서 저장과 인덱싱은 관리형 지식베이스가 맡고, 검색은 Retrieve API, 답변 생성은 qwen-plus가 맡는 구조입니다. 코퍼스는 영어 문서이고 질문은 한국어와 영어가 섞여 있어서, 검색 단계가 교차언어를 얼마나 잘 다루는지까지 같이 보게 됩니다.
+Everything ran on the international site of Alibaba Cloud Model Studio, in ap-southeast-1 (Singapore), inside a dedicated workspace. The managed knowledge base handles storage and indexing, the Retrieve API handles search, and qwen-plus generates the answer. The corpus is English while the questions mix Korean and English, so the setup also shows how well the retrieval step handles cross-lingual queries.
 
-*그림 2. Model Studio 관리형 RAG 파이프라인*
+*Figure 2. Managed RAG pipeline on Model Studio*
 
-![그림 2. Model Studio 관리형 RAG 파이프라인](screenshots/fig_arch_managed.png)
+![Figure 2. Managed RAG pipeline on Model Studio](screenshots_en/fig_arch_managed.png)
 
-관리형 지식베이스를 고른 이유는 문서 파싱과 청킹, 임베딩, 벡터 저장까지 한 번에 처리해 주기 때문입니다. 대신 청크 경계나 임베딩 모델을 세밀하게 고를 수는 없습니다. 그 한계가 뒤에서 직접 만든 파이프라인과 비교하게 된 이유이기도 합니다.
+I chose the managed knowledge base because it does parsing, chunking, embedding, and vector storage in one step. The trade-off is that you cannot fine-tune chunk boundaries or pick the embedding model. That limitation is exactly why I later compared it against a pipeline I built myself.
 
-## 코퍼스 만들기
+## Building the corpus
 
-코퍼스는 알리바바 클라우드 공식 문서에서 RAG, 모델 호출, 에이전트 문서 39건을 골라 만들었습니다. 원문이 웹 페이지라서 docx, pdf, md로 변환해 올렸고, 고객 데이터는 한 건도 쓰지 않았습니다. 실습 데이터는 재현할 수 있어야 하고, 사내 문서를 넣으면 결과도 공개하기 어려워지기 때문입니다.
+The corpus is 39 documents about RAG, model calling, and agents, taken from the official Alibaba Cloud documentation. The sources are web pages, so I converted them to docx, pdf, and md before uploading. No customer data was used: lab data has to be reproducible, and internal documents would make the results impossible to publish.
 
-*그림 3. 코퍼스 구성*
+*Figure 3. Corpus composition*
 
-![그림 3. 코퍼스 구성](screenshots/fig_corpus.png)
+![Figure 3. Corpus composition](screenshots_en/fig_corpus.png)
 
-영어 문서를 고른 데에는 이유가 있습니다. 중국어 문서로 돌린 실습은 질문 언어도 중국어라서 검색이 쉬웠습니다. 영어 문서로 바꾸면 한국어 질문이 영어 문서를 찾아야 하므로 난이도가 올라가고, 대신 한국어 질문과 영어 질문을 같은 표에서 비교할 수 있습니다. 영문 페이지에 남아 있던 중국어 코드 블록 357개는 변환 단계에서 뺐고, 그래서 코퍼스에는 중국어 문자가 한 글자도 남지 않았습니다.
+English documents were a deliberate choice. An earlier run used Chinese documents with Chinese questions, which made retrieval easy. With English documents, a Korean question has to find an English document, so the task is harder — and Korean and English questions can be compared in the same table. 357 Chinese code blocks left on the English pages were dropped during conversion, so the corpus contains no Chinese characters at all.
 
-업로드는 임시 업로드 주소 발급, 파일 전송, 문서 등록, 파싱 상태 확인 순서로 진행했습니다. 39건을 한 번에 돌리면 오래 걸릴 것 같아서 작업 네 개를 병렬로 돌렸고, 39건 모두 파싱에 성공했습니다.
+Upload followed four steps: request a temporary upload URL, transfer the file, register the document, and check the parse status. Running all 39 sequentially looked slow, so I ran four workers in parallel; all 39 parsed successfully.
 
-*그림 4. 문서 39건 업로드와 지식베이스 3개 생성 로그*
+*Figure 4. Upload of 39 documents and creation of 3 knowledge bases*
 
-![그림 4. 문서 39건 업로드와 지식베이스 3개 생성 로그](screenshots/fig_term_pipeline.png)
+![Figure 4. Upload of 39 documents and creation of 3 knowledge bases](screenshots_en/fig_term_pipeline.png)
 
-청크 크기는 300, 600, 1000 세 가지로 지식베이스를 따로 만들었습니다. 같은 문서를 세 번 인덱싱한 셈이라 이후 실험에서 청크 크기만 바꿔 비교할 수 있습니다. 청크 수는 각각 8,197개, 4,082개, 2,455개였고, 문서당 평균 청크 수는 210.2개, 104.7개, 62.9개였습니다.
+I built three knowledge bases with chunk sizes 300, 600, and 1000. The same documents are indexed three times, so later experiments can change only the chunk size. Chunk counts were 8,197, 4,082, and 2,455, averaging 210.2, 104.7, and 62.9 chunks per document.
 
-## 막힌 곳과 우회
+## Where it broke, and the workarounds
 
-실습 시간의 절반은 막힌 곳을 푸는 데 썼습니다. 첫 번째는 문서 파싱이었습니다. 모델 가격 문서는 전 지역, 전 모델 표가 한 문서에 들어 있어 80만 자가 넘습니다. PDF로 올린 버전은 80분 넘게 파싱이 끝나지 않았고, 같은 내용을 마크다운으로 바꿔 다시 올린 버전은 파싱 오류로 실패했습니다.
+Half of the lab time went into unblocking things. The first was document parsing. The model pricing page puts every region and every model into one document, over 800,000 characters. The PDF version had not finished parsing after 80 minutes, and the same content re-uploaded as Markdown failed with a parse error.
 
-*그림 5. 80만 자 가격 문서 파싱 실패를 우회한 방법*
+*Figure 5. Working around the 800k-character pricing document*
 
-![그림 5. 80만 자 가격 문서 파싱 실패를 우회한 방법](screenshots/fig_term_blocker.png)
+![Figure 5. Working around the 800k-character pricing document](screenshots_en/fig_term_blocker.png)
 
-결국 실습에 쓰는 섹션만 남긴 발췌본 196KB로 세 번째에 통과했습니다. 발췌본에는 Qwen 텍스트 생성, 임베딩, 리랭크, 비용 제어 섹션만 남겼고, 전체 표는 원본 파일로 따로 보관했습니다. 가격 질문의 정답 문서는 그대로 md05-model-pricing이라 평가셋은 수정하지 않았습니다. 큰 표는 문서 단위로 나눠서 올리는 편이 안전하다는 것을 배웠습니다.
+The third attempt passed: a 196 KB excerpt keeping only the sections used in the lab. The excerpt keeps Qwen text generation, embeddings, reranking, and cost control; the full table is kept separately as the original file. The gold document for pricing questions is still md05-model-pricing, so the evaluation set did not change. The lesson: split very large tables into separate documents before uploading.
 
-두 번째는 콘솔이었습니다. 이 계정은 지식베이스 콘솔 화면이 열리지 않아서, 업로드부터 인덱스, 검색까지 전 구간을 OpenAPI로 자동화했습니다. bl CLI의 knowledge 명령은 엔드포인트가 본토 리전으로 고정되어 있어 싱가포르 워크스페이스에서 인증 오류가 났고, 결국 aliyun CLI로 bailian OpenAPI(2023-12-29)를 직접 호출하는 방식으로 바꿨습니다.
+The second was the console. On this account the knowledge base console UI does not open, so I automated the whole path — upload, index, retrieve — through OpenAPI. The bl CLI's knowledge commands are pinned to a mainland region endpoint and failed authentication against the Singapore workspace, so I switched to calling the bailian OpenAPI (2023-12-29) directly with the aliyun CLI.
 
-여기서 두 가지가 더 걸렸습니다. 문서 ID 목록 같은 배열 파라미터는 JSON 입력 파일에 넣을 수 없어서 명령줄 플래그로 넘겨야 했고, Retrieve의 리랭크 설정은 배열 형태가 아니라 최상위 파라미터로만 동작했습니다. 리랭크를 끄더라도 결과 개수 파라미터는 반드시 함께 보내야 했습니다. 몇 번의 시도 끝에 호출 형태를 정리했고, 같은 실수를 반복하지 않도록 스크립트에 고정해 두었습니다.
+Two more things got in the way. Array parameters such as a list of document IDs cannot go into a JSON input file and must be passed as command-line flags. And Retrieve's rerank settings only work as top-level parameters, not as an array; even when reranking is off, the result-count parameter still has to be sent. After a few attempts I settled the call shape and froze it in the scripts so the same mistakes do not repeat.
 
-모델 선택지도 달랐습니다. 관리형 지식베이스는 임베딩이 text-embedding-v2, 리랭크가 gte-rerank-hybrid로 고정되어 있었습니다. 최신 모델을 쓸 수 없으니 관리형은 이 조합으로 두고, 직접 만든 파이프라인에서만 text-embedding-v4와 qwen3-rerank를 쓰기로 했습니다.
+Model choice was also constrained. The managed knowledge base is fixed to text-embedding-v2 for embeddings and gte-rerank-hybrid for reranking. Since newer models were not available there, I kept that combination for the managed side and used text-embedding-v4 with qwen3-rerank only in the hand-rolled pipeline.
 
-## 검색 품질 측정하기
+## Measuring retrieval quality
 
-평가는 질문 40개로 했습니다. 한국어 30개, 영어 10개이고, 질문마다 정답 문서를 미리 지정했습니다. 지표는 문서 단위 recall@1, recall@3, recall@5와 MRR입니다. 정답 문서가 검색 결과의 몇 번째에 처음 나오는지 기록하는 방식이라, 청크가 잘게 쪼개져 있어도 문서 기준으로만 평가합니다.
+Evaluation used 40 questions: 30 Korean, 10 English, each with a pre-assigned gold document. Metrics are document-level recall@1, recall@3, recall@5, and MRR — recording the first position at which a gold document appears, so scoring stays at document level even when chunks are small.
 
-*그림 6. 질문 40개로 recall@k 재기*
+*Figure 6. Measuring recall@k with 40 questions*
 
-![그림 6. 질문 40개로 recall@k 재기](screenshots/fig_term_retrieve.png)
+![Figure 6. Measuring recall@k with 40 questions](screenshots_en/fig_term_retrieve.png)
 
-기준 설정은 청크 600, 후보 벡터 20개와 키워드 20개, 리랭크로 상위 5개만 남기는 조합입니다. 이 설정에서 recall@1 0.950, recall@5 1.000, MRR 0.975가 나왔습니다. 40문항 모두 정답 문서가 상위 5개 안에 들어왔고, 1순위가 틀린 문항은 둘뿐이었습니다.
+The baseline is chunk 600, 20 vector candidates plus 20 keyword candidates, reranked down to the top 5. It produced recall@1 0.950, recall@5 1.000, MRR 0.975. All 40 questions had a gold document inside the top 5; only two had the wrong document at rank 1.
 
-*그림 7. 설정별 recall@1과 MRR*
+*Figure 7. recall@1 and MRR by setting*
 
-![그림 7. 설정별 recall@1과 MRR](screenshots/fig_eval_chart.png)
+![Figure 7. recall@1 and MRR by setting](screenshots_en/fig_eval_chart.png)
 
-이 기준에서 한 번에 하나씩만 바꿔 봤습니다. 청크 크기, 후보 개수, 리랭크 개수, 임계값, 검색 방식, 질문 재작성까지 14가지 변형에 직접 만든 파이프라인 2가지를 더해 16가지를 비교했습니다.
+From that baseline I changed one thing at a time: chunk size, candidate count, rerank count, threshold, retrieval mode, and query rewriting — 14 variants plus 2 hand-rolled pipeline settings, 16 in total.
 
-*표 1. 검색 품질 실험표 (질문 40개, 문서 단위)*
+*Table 1. Retrieval experiments (40 questions, document level)*
 
-| 설정 | 청크 | 후보(벡터+키워드) | 리랭크 | 임계값 | r@1 | r@3 | r@5 | MRR |
+| Setting | Chunk | Candidates (vector+keyword) | Rerank | Threshold | r@1 | r@3 | r@5 | MRR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 기준 (청크 600) | 600 | 20+20 | 상위 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
-| 청크 300 | 300 | 20+20 | 상위 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
-| 청크 1000 | 1000 | 20+20 | 상위 5 | 0.01 | 0.975 | 0.975 | 0.975 | 0.975 |
-| 후보 50+50 | 600 | 50+50 | 상위 5 | 0.01 | 0.975 | 1.000 | 1.000 | 0.983 |
-| 후보 100+100 | 600 | 100+100 | 상위 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.971 |
-| 후보 5+5 | 600 | 5+5 | 상위 5 | 0.01 | 0.900 | 0.950 | 0.950 | 0.921 |
-| 리랭크 상위 20 | 600 | 20+20 | 상위 20 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
-| 리랭크 없음 | 600 | 20+20 | 없음 | - | 0.825 | 0.925 | 0.925 | 0.886 |
-| 임계값 0.05 | 600 | 20+20 | 상위 5 | 0.05 | 0.950 | 1.000 | 1.000 | 0.975 |
-| 임계값 0.10 | 600 | 20+20 | 상위 5 | 0.10 | 0.950 | 1.000 | 1.000 | 0.975 |
-| 임계값 0.15 | 600 | 20+20 | 상위 5 | 0.15 | 0.950 | 1.000 | 1.000 | 0.975 |
-| 벡터 검색만 | 600 | 20+0 | 상위 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
-| 키워드 검색만 | 600 | 0+20 | 상위 5 | 0.01 | 0.700 | 0.700 | 0.725 | 0.705 |
-| 질문 재작성 | 600 | 20+20 | 상위 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
-| 자체 파이프라인 | 600 | 20 (벡터만) | qwen3-rerank 5 | - | 0.775 | 0.900 | 0.975 | 0.847 |
-| 자체 · 리랭크 없음 | 600 | 20 (벡터만) | 없음 | - | 0.800 | 0.850 | 0.975 | 0.856 |
+| Baseline (chunk 600) | 600 | 20+20 | top 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
+| Chunk 300 | 300 | 20+20 | top 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
+| Chunk 1000 | 1000 | 20+20 | top 5 | 0.01 | 0.975 | 0.975 | 0.975 | 0.975 |
+| Candidates 50+50 | 600 | 50+50 | top 5 | 0.01 | 0.975 | 1.000 | 1.000 | 0.983 |
+| Candidates 100+100 | 600 | 100+100 | top 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.971 |
+| Candidates 5+5 | 600 | 5+5 | top 5 | 0.01 | 0.900 | 0.950 | 0.950 | 0.921 |
+| Rerank top 20 | 600 | 20+20 | top 20 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
+| No rerank | 600 | 20+20 | none | - | 0.825 | 0.925 | 0.925 | 0.886 |
+| Threshold 0.05 | 600 | 20+20 | top 5 | 0.05 | 0.950 | 1.000 | 1.000 | 0.975 |
+| Threshold 0.10 | 600 | 20+20 | top 5 | 0.10 | 0.950 | 1.000 | 1.000 | 0.975 |
+| Threshold 0.15 | 600 | 20+20 | top 5 | 0.15 | 0.950 | 1.000 | 1.000 | 0.975 |
+| Vector only | 600 | 20+0 | top 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
+| Keyword only | 600 | 0+20 | top 5 | 0.01 | 0.700 | 0.700 | 0.725 | 0.705 |
+| Query rewrite | 600 | 20+20 | top 5 | 0.01 | 0.950 | 1.000 | 1.000 | 0.975 |
+| Custom pipeline | 600 | 20 (vector only) | qwen3-rerank 5 | - | 0.775 | 0.900 | 0.975 | 0.847 |
+| Custom, no rerank | 600 | 20 (vector only) | none | - | 0.800 | 0.850 | 0.975 | 0.856 |
 
-표에서 읽히는 것은 다섯 가지입니다. 첫째, 리랭크가 가장 큰 영향을 줍니다. 리랭크를 끄면 recall@1이 0.950에서 0.825로, recall@5가 1.000에서 0.925로 떨어집니다. 둘째, 키워드 검색만 쓰면 0.700까지 내려가고, 일곱 문항은 아무 문서도 돌려받지 못했습니다. 벡터 검색만 쓰면 기준 설정과 결과가 같았습니다. 셋째, 후보는 너무 적으면 안 됩니다. 후보 5개에서는 recall@1이 0.900으로 내려가고, 50개에서 0.975로 가장 높았습니다. 넷째, 청크 크기는 600이 가장 안정적입니다. 300은 청크 수가 두 배로 늘어나고, 1000은 recall@1이 0.975로 높지만 한 문항에서 정답 문서가 상위 5개 밖으로 밀려납니다. 다섯째, 질문 재작성과 임계값은 이 질문 세트에서 아무 효과가 없었습니다.
+Five things stand out. First, reranking matters most: turning it off drops recall@1 from 0.950 to 0.825 and recall@5 from 1.000 to 0.925. Second, keyword-only search falls to 0.700, and seven questions returned no documents at all; vector-only matched the baseline exactly. Third, candidates cannot be too few — 5 candidates gave recall@1 0.900, while 50 gave the best 0.975. Fourth, chunk 600 is the most stable: 300 doubles the chunk count, and 1000 has a higher recall@1 (0.975) but pushes one question's gold document out of the top 5. Fifth, query rewriting and thresholds did nothing on this question set.
 
-### 청크 크기 A/B
+### Chunk size A/B
 
-*그림 8. 청크 크기 A/B 지식베이스 현황*
+*Figure 8. Chunk-size A/B knowledge bases*
 
-![그림 8. 청크 크기 A/B 지식베이스 현황](screenshots/fig_kb_table.png)
+![Figure 8. Chunk-size A/B knowledge bases](screenshots_en/fig_kb_table.png)
 
-청크 300은 한국어 질문에서 recall@1 0.967로 600보다 높지만 영어 질문에서 0.900으로 내려갑니다. 청크가 작을수록 한 청크에 담기는 문맥이 좁아져서 한국어 질문이 찾는 표현은 더 잘 남고, 영어 질문에는 근거가 흩어지는 것으로 보입니다. 1000은 반대로 한 청크에 너무 많이 들어가서 스트리밍 질문 하나를 통째로 놓쳤습니다.
+Chunk 300 beats 600 on Korean questions (recall@1 0.967) but drops to 0.900 on English ones. Smaller chunks keep less context per chunk, which seems to preserve the expressions Korean questions look for while scattering the evidence English questions need. Chunk 1000 is the opposite: too much in one chunk, and it missed a streaming question entirely.
 
-### 한국어 질문과 영어 질문
+### Korean vs English questions
 
-*그림 9. 교차언어 검색 성능 차이*
+*Figure 9. Cross-lingual retrieval gap*
 
-![그림 9. 교차언어 검색 성능 차이](screenshots/fig_lang.png)
+![Figure 9. Cross-lingual retrieval gap](screenshots_en/fig_lang.png)
 
-코퍼스는 영어 문서이고 질문은 한국어 30개, 영어 10개입니다. 기준 설정에서 한국어 recall@1은 0.933, 영어 recall@1은 1.000입니다. 영어 질문은 전부 1순위로 맞혔습니다. 한국어 질문은 영어 문서와 같은 벡터 공간에 올라가야 하고, 질문에 없는 표현을 문서에서 찾아야 하니까 더 어렵습니다.
+The corpus is English; the questions are 30 Korean and 10 English. At baseline, Korean recall@1 is 0.933 and English recall@1 is 1.000 — every English question was correct at rank 1. Korean questions have to land in the same vector space as English documents and find wording that is not in the question, which is harder.
 
-이 격차는 설정에 따라 훨씬 커집니다. 리랭크를 끄면 한국어 0.800, 키워드 검색만 쓰면 0.600, 직접 만든 파이프라인에서는 0.700입니다. 검색 단계가 만든 순서를 다시 세우는 리랭크가 교차언어에서 더 중요하다는 뜻입니다.
+The gap widens sharply with the setting: 0.800 for Korean without reranking, 0.600 with keyword-only search, 0.700 in the hand-rolled pipeline. Reranking, which re-orders what retrieval produced, matters more in the cross-lingual case.
 
-### 임계값을 올리면 생기는 일
+### Raising the score threshold
 
-*그림 10. RerankMinScore를 올리면 생기는 일*
+*Figure 10. What happens when RerankMinScore goes up*
 
-![그림 10. RerankMinScore를 올리면 생기는 일](screenshots/fig_threshold.png)
+![Figure 10. What happens when RerankMinScore goes up](screenshots_en/fig_threshold.png)
 
-리랭크 점수 하한을 올리면 관련 없는 문서를 덜 보여줄 수 있습니다. 하지만 이 질문 세트에서는 이득이 없었습니다. 0.05까지는 기준 설정과 결과가 완전히 같았고, 0.10에서는 한 문항이, 0.15에서는 여섯 문항이 5건 미만의 결과를 받았습니다. 그럼에도 recall@1 0.950, recall@5 1.000은 그대로였습니다. 정답 문서는 잘리지 않았고 잘린 건 정답이 아닌 나머지 문서였습니다.
+Raising the rerank score floor can hide irrelevant documents. On this question set there was no gain. Up to 0.05 the results were identical to baseline; at 0.10 one question and at 0.15 six questions received fewer than five results. Yet recall@1 stayed 0.950 and recall@5 stayed 1.000: the gold documents were not cut, only the non-gold ones were.
 
-그래서 임계값은 감으로 정하지 않는 편이 좋습니다. 질문 세트에서 결과 건수가 실제로 줄어드는 지점을 먼저 확인하고 정해야 합니다.
+So do not pick a threshold by feel. Find the point where the result count actually starts to drop on your own question set, then decide.
 
-### 못 맞힌 질문 보기
+### Looking at the misses
 
-*그림 11. 기준 설정이 틀린 2문항*
+*Figure 11. The two questions the baseline got wrong*
 
-![그림 11. 기준 설정이 틀린 2문항](screenshots/fig_miss.png)
+![Figure 11. The two questions the baseline got wrong](screenshots_en/fig_miss.png)
 
-0.950은 40문항 중 2문항에서 1순위가 정답이 아니었다는 뜻입니다. 두 문항 모두 정답 문서가 2순위에 있었기 때문에 recall@3부터는 1.000입니다.
+0.950 means rank 1 was wrong on 2 of 40 questions. In both cases the gold document sat at rank 2, so recall@3 is already 1.000.
 
-하나는 주제가 겹치는 경우입니다. 검색 결과에 관련 없는 문서가 섞일 때 어떻게 진단하냐는 질문에 검색 필터 문서가 1순위로 나왔는데, 두 문서가 같은 단어를 쓰기 때문에 임베딩이 가깝다고 판단한 것입니다. 다른 하나는 질문이 두 문서를 동시에 가리키는 경우입니다. 태그로 검색 범위를 필터링하는 방법을 물었는데 정답 문서가 두 건이라 갈렸고, 이건 정답을 한 문서로만 정한 평가셋의 한계이기도 합니다.
+One is topic overlap. Asked how to diagnose irrelevant documents mixed into search results, the search-filters document came first — the two documents share vocabulary, so the embeddings sit close together. The other is a question that points at two documents at once: asking how to filter the search scope by tags has two gold documents, and the split is partly a limitation of an evaluation set that allows only one gold document.
 
-## 직접 만든 벡터 파이프라인과 비교
+## A hand-rolled vector pipeline
 
-관리형 지식베이스는 편하지만 청크 경계와 모델을 직접 고를 수 없습니다. 그래서 같은 문서 39건으로 직접 파이프라인을 만들었습니다. 문단 단위로 600자씩 잘라 100자 겹치게 하고, text-embedding-v4로 1024차원 벡터를 만든 뒤, NumPy로 코사인 유사도 상위 20개를 뽑고, qwen3-rerank로 다시 5개를 남겼습니다. 청크는 5,909개였고 벡터 파일은 24MB였습니다.
+The managed knowledge base is convenient but does not let you choose chunk boundaries or models. So I built a pipeline over the same 39 documents: paragraph-level chunks of 600 characters with 100 overlap, 1024-dimension vectors from text-embedding-v4, top 20 by cosine similarity in NumPy, then qwen3-rerank down to 5. That produced 5,909 chunks and a 24 MB vector file.
 
-*그림 12. 관리형 KB와 자체 파이프라인 A/B*
+*Figure 12. Managed KB vs custom pipeline A/B*
 
-![그림 12. 관리형 KB와 자체 파이프라인 A/B](screenshots/fig_arch_custom.png)
+![Figure 12. Managed KB vs custom pipeline A/B](screenshots_en/fig_arch_custom.png)
 
-*표 2. 관리형 KB와 자체 파이프라인 A/B (같은 질문 40개)*
+*Table 2. Managed KB vs custom pipeline (same 40 questions)*
 
-| 방식 | 임베딩 | 리랭크 | r@1 | r@3 | r@5 | MRR |
+| Approach | Embedding | Rerank | r@1 | r@3 | r@5 | MRR |
 | --- | --- | --- | --- | --- | --- | --- |
-| 관리형 KB (기준) | text-embedding-v2 | gte-rerank-hybrid | 0.950 | 1.000 | 1.000 | 0.975 |
-| 관리형 KB (리랭크 없음) | text-embedding-v2 | 없음 | 0.825 | 0.925 | 0.925 | 0.886 |
-| 자체 파이프라인 (리랭크) | text-embedding-v4 | qwen3-rerank | 0.775 | 0.900 | 0.975 | 0.847 |
-| 자체 파이프라인 (리랭크 없음) | text-embedding-v4 | 없음 | 0.800 | 0.850 | 0.975 | 0.856 |
+| Managed KB (baseline) | text-embedding-v2 | gte-rerank-hybrid | 0.950 | 1.000 | 1.000 | 0.975 |
+| Managed KB (no rerank) | text-embedding-v2 | none | 0.825 | 0.925 | 0.925 | 0.886 |
+| Custom pipeline (rerank) | text-embedding-v4 | qwen3-rerank | 0.775 | 0.900 | 0.975 | 0.847 |
+| Custom pipeline (no rerank) | text-embedding-v4 | none | 0.800 | 0.850 | 0.975 | 0.856 |
 
-결과는 관리형이 앞섰습니다. 자체 파이프라인은 recall@1 0.775, MRR 0.847로 기준 설정의 0.950, 0.975보다 낮습니다. 한국어 질문에서 0.700, 영어 질문에서 1.000이니 격차도 훨씬 큽니다. 기준 설정이 틀린 두 문항을 1순위로 올리지 못했고, 기준 설정이 맞힌 일곱 문항이 대신 1순위에서 밀렸습니다.
+The managed side won. The custom pipeline scored recall@1 0.775 and MRR 0.847 against the baseline's 0.950 and 0.975, with a much wider language gap: 0.700 on Korean, 1.000 on English. It did not lift either of the two baseline misses to rank 1, and it pushed seven questions the baseline got right out of rank 1.
 
-차이는 검색 방식에서 시작합니다. 자체 파이프라인은 밀집 벡터만 쓰고, 관리형은 벡터와 키워드 후보를 함께 씁니다. 여기에 임베딩 모델과 청크 방식도 달라서 어느 한 가지가 원인이라고 단정할 수는 없습니다. 리랭크를 끄면 자체 파이프라인은 0.800으로 조금 올라가는데, qwen3-rerank가 이 질문 세트에서는 순위를 자주 흔들었다는 뜻입니다.
+The difference starts with the retrieval mode: the custom pipeline uses dense vectors only, while the managed side combines vector and keyword candidates. The embedding model and chunking differ too, so no single cause can be claimed. Turning reranking off actually raises the custom pipeline to 0.800, which means qwen3-rerank was reshuffling ranks often on this question set.
 
-다만 이 숫자를 그대로 옮겨 쓰기에는 주의가 필요합니다. 자체 파이프라인은 질문 세트에 맞게 청크와 모델을 고른 결과이고, 관리형 지식베이스는 기본값에 가까운 설정입니다. 관리형도 같은 모델을 쓸 수 있었다면 차이가 줄었을 가능성이 큽니다.
+These numbers should not be copied as-is, though. The custom pipeline's chunks and models were chosen with this question set in mind, while the managed knowledge base ran near its defaults. Had the managed side been able to use the same models, the gap would likely have been smaller.
 
-## 검색 결과로 답변하는 앱
+## An app that answers from retrieved context
 
-마지막으로 검색 결과를 그대로 답변에 쓰는 앱을 만들었습니다. 왼쪽에 질문과 스트리밍 답변, 오른쪽에 검색된 출처가 나옵니다. 답변은 참고 문서에서만 근거를 찾고 출처 번호를 붙이도록 했습니다.
+Finally I built an app that answers directly from the retrieved context: question and streaming answer on the left, retrieved sources on the right. The answer is instructed to use only the reference documents and to cite source numbers. The demo ships with a Korean and an English UI; the English screens below were produced by a live run against the same knowledge base.
 
-*그림 13. 검색만 실행한 화면*
+*Figure 13. Retrieval-only mode*
 
-![그림 13. 검색만 실행한 화면](screenshots/app_desktop_search.png)
+![Figure 13. Retrieval-only mode](screenshots_en/app_desktop_search.png)
 
-검색만 모드로 바꾸면 답변 없이 검색 결과와 점수만 볼 수 있습니다. 검색 품질을 확인할 때는 이 모드가 더 편합니다.
+Switching to retrieval-only mode shows results and scores without an answer, which is more convenient when checking retrieval quality.
 
-*그림 14. 검색과 답변 생성을 함께 실행한 화면*
+*Figure 14. Retrieval plus answer generation*
 
-![그림 14. 검색과 답변 생성을 함께 실행한 화면](screenshots/app_desktop_ask.png)
+![Figure 14. Retrieval plus answer generation](screenshots_en/app_desktop_ask.png)
 
-모바일 화면도 같은 구조로 동작합니다. 좁은 화면에서는 질문 영역과 출처 영역이 위아래로 쌓입니다.
+The mobile layout works the same way; on a narrow screen the question area and the sources area stack vertically.
 
-*그림 15. 모바일 화면 — 질문과 답변(왼쪽), 검색된 출처(오른쪽)*
+*Figure 15. Mobile — question and answer (left), retrieved sources (right)*
 
-![그림 15. 모바일 화면 — 질문과 답변(왼쪽), 검색된 출처(오른쪽)](screenshots/mobile_parts/mobile_chat.png)
+![Figure 15. Mobile — question and answer (left), retrieved sources (right)](screenshots_en/mobile_parts/mobile_chat.png)
 
-![그림 15. 모바일 화면 — 질문과 답변(왼쪽), 검색된 출처(오른쪽)](screenshots/mobile_parts/mobile_sources.png)
+![Figure 15. Mobile — question and answer (left), retrieved sources (right)](screenshots_en/mobile_parts/mobile_sources.png)
 
-검색은 0.8초에서 1.2초가 걸렸고, 답변 생성은 입력 800에서 900토큰에 출력 200에서 330토큰 정도였습니다. 출처가 영어 문서라서 검색 결과 카드는 영어로 보이지만, 답변은 한국어 질문에 맞춰 한국어로 나옵니다.
+Retrieval took 1.5–1.6 seconds in the runs shown here; answer generation used 755–805 input tokens and 190–195 output tokens. The source cards show English text because the corpus is English, and with the English UI the answer comes back in English as well.
 
-## 콘솔 화면
+## Console screenshots
 
-실습에 쓴 계정의 Model Studio 콘솔입니다. 리전은 싱가포르, 언어는 영어로 두고 작업했습니다. 모델 목록에서 실습에 쓴 qwen-plus와 임베딩, 리랭크 모델을 확인할 수 있습니다.
+This is the Model Studio console of the account used for the lab, with the region set to Singapore and the language to English. The model list shows qwen-plus and the embedding and rerank models used here.
 
-*그림 16. Model Studio 콘솔 — Models 화면*
+*Figure 16. Model Studio console — Models page*
 
-![그림 16. Model Studio 콘솔 — Models 화면](screenshots/console/console_models.png)
+![Figure 16. Model Studio console — Models page](screenshots_en/console/console_models.png)
 
-이 그림 한 장이 전부입니다. 지식베이스 콘솔 화면은 이 계정에서 열리지 않아서, 지식베이스 생성과 검색은 모두 OpenAPI 응답과 로그로 남겼습니다. 앞의 터미널 그림들이 그 근거입니다.
+This single screenshot is all there is. The knowledge base console UI does not open on this account, so knowledge base creation and retrieval are documented through OpenAPI responses and logs — the terminal figures above are that evidence.
 
-## 정리하며
+## Wrap-up
 
-1주차에서 확인한 것을 한 줄로 정리하면, 검색 품질은 모델을 바꾸기 전에 측정부터 해야 한다는 것입니다. 질문 40개와 정답 문서를 먼저 고정해 두니, 청크 크기를 바꿀지 리랭크를 켤지 임계값을 올릴지 감으로 정하지 않고 숫자로 고를 수 있었습니다.
+One line for week 1: measure retrieval quality before changing models. With 40 questions and gold documents fixed up front, choosing chunk size, reranking, or a threshold became a decision made with numbers rather than by feel.
 
-다음 주에는 파인튜닝으로 넘어갑니다. 같은 질문 세트를 그대로 쓰면 검색 품질과 생성 품질을 따로 비교할 수 있을 것입니다.
+Next week moves on to fine-tuning. Reusing the same question set should make it possible to compare retrieval quality and generation quality separately.
 
-## 부록: 재현 명령
+## Appendix: reproduce it
 
 ```bash
-# 1) 코퍼스 업로드 (임시 주소 발급 → 전송 → 등록 → 파싱 확인)
+# 1) upload the corpus (temporary URL -> transfer -> register -> check parsing)
 CORPUS_DIR=corpus_en python3 kb_upload.py
 
-# 2) 청크 크기별 지식베이스 3개 생성
+# 2) create three knowledge bases by chunk size
 python3 kb_create.py rag-week1-en-c600 600 100
 python3 kb_create.py rag-week1-en-c300 300 50
 python3 kb_create.py rag-week1-en-c1000 1000 150
 
-# 3) 지식베이스 통계 (문서 수 · 청크 수)
+# 3) knowledge base stats (documents, chunks)
 python3 kb_stats.py
 
-# 4) 설정별 평가 (질문 40개)
+# 4) evaluate each setting (40 questions)
 KB=rag-week1-en-c600
 python3 eval_run.py --kb $KB --tag c600_rerank_top5 --rerank-topn 5
 python3 eval_run.py --kb $KB --tag c600_norerank_top20 --rerank-topn 20 --no-rerank
 python3 eval_run.py --kb $KB --tag c600_min015 --min-score 0.15
 
-# 5) 자체 벡터 파이프라인
+# 5) hand-rolled vector pipeline
 python3 custom_pipeline.py build --tag c600
 python3 custom_pipeline.py eval --tag c600 --top-k 20 --rerank-topn 5 --out custom_c600_rerank
 
-# 6) Q&A 앱 실행 (http://127.0.0.1:8765)
+# 6) run the Q&A app (http://127.0.0.1:8765, add ?lang=en for the English UI)
 python3 app/server.py
 
-# 7) 그림 다시 만들기
+# 7) rebuild the figures
 python3 docs/make_figures.py
 python3 docs/make_figures2.py
 python3 docs/make_figures3.py
 ```
 
-*표 3. 실습에서 만든 리소스*
+*Table 3. Resources created in the lab*
 
-| 리소스 | 내용 |
+| Resource | Detail |
 | --- | --- |
-| 지식베이스 3개 | rag-week1-en-c300 (8,197청크) · rag-week1-en-c600 (4,082청크) · rag-week1-en-c1000 (2,455청크) |
-| 코퍼스 | 영어 공개 문서 39건 (docx 23 · pdf 10 · md 6), 5.46MB, 2,546,287자 |
-| 임베딩 · 리랭크 | 관리형은 text-embedding-v2 + gte-rerank-hybrid, 자체 파이프라인은 text-embedding-v4 + qwen3-rerank |
-| 자체 벡터 | 5,909청크 · 1024차원 float32 벡터 (24.2MB) |
-| 앱 | qwen-plus 스트리밍 답변 + 검색 출처 패널 (로컬 127.0.0.1:8765) |
+| 3 knowledge bases | rag-week1-en-c300 (8,197 chunks) · rag-week1-en-c600 (4,082 chunks) · rag-week1-en-c1000 (2,455 chunks) |
+| Corpus | 39 public English documents (23 docx · 10 pdf · 6 md), 5.46 MB, 2,546,287 characters |
+| Embedding · rerank | Managed: text-embedding-v2 + gte-rerank-hybrid; custom pipeline: text-embedding-v4 + qwen3-rerank |
+| Custom vectors | 5,909 chunks · 1024-dimension float32 vectors (24.2 MB) |
+| App | qwen-plus streaming answer + retrieved-source panel (local 127.0.0.1:8765, Korean or English UI) |
 
-마지막으로 한계와 메모를 남깁니다. 콘솔 화면은 모델 목록 한 장만 캡처했습니다. 지식베이스 콘솔 UI가 이 계정에서 열리지 않았고, 나머지 근거는 CLI 응답과 직접 만든 앱 화면으로 남겼습니다. 비용은 따로 집계하지 않았습니다. 실습이 끝나면 지식베이스와 API 키를 정리하는 것을 권합니다. 질문 40개는 실습용으로 직접 만든 세트라서 실제 서비스의 검색 품질을 대표하지는 않습니다.
+Finally, the limits. Only the Models page was captured from the console: the knowledge base console UI does not open on this account, so the remaining evidence is CLI responses and the app screens above. Costs were not tallied. When you finish the lab, clean up the knowledge bases and API keys. The 40 questions are a lab set built for this exercise and do not represent production retrieval quality.
 
-## 저장소 구성
+## Repository layout
 
 ```
-README.md / README.en.md        블로그 본문 (한국어 / 영어)
-docx/rag-week1-blog-en.docx     워드 버전 (20쪽, 그림 18장)
-screenshots/                    그림·스크린샷 18장
-eval/questions.json             질문 40개와 문항별 정답 문서
-eval/results/*.json             설정 16가지의 문항별 검색 결과
-evidence/kb_stats.json          지식베이스 3개의 문서·청크 통계
-evidence/logs/                  업로드·평가·자체 파이프라인 실행 로그
-corpus_en/manifest.json         코퍼스 39건 목록과 원문 URL
-corpus_en/upload_map.json       문서별 파싱 상태 (파일 ID는 제외)
-app/                            검색 + 답변 스트리밍 데모
-docs/figures/                   그림 HTML 원본
-*.py                            코퍼스 수집·업로드·KB 생성·평가·자체 파이프라인
-tools/                          문서 크롤링, 헤드리스 화면 캡처
+README.md / README.ko.md        blog post (English / Korean)
+docx/rag-week1-blog-en.docx     Word version, English (18 figures)
+docx/rag-week1-blog-ko.docx     Word version, Korean
+screenshots_en/                 18 English figures and screenshots
+screenshots/                    18 Korean figures and screenshots
+eval/questions.json             40 questions with gold documents
+eval/results/*.json             per-question results for 16 settings
+evidence/kb_stats.json          document and chunk stats for the 3 knowledge bases
+evidence/logs/                  upload, evaluation and custom-pipeline run logs
+corpus_en/manifest.json         the 39 corpus documents and their source URLs
+corpus_en/upload_map.json       per-document parse status (file IDs removed)
+app/                            retrieval + streaming answer demo (Korean / English UI)
+docs/figures_en/                English figure HTML sources
+docs/figures/                   Korean figure HTML sources
+*.py                            corpus, upload, KB creation, evaluation, custom pipeline
+tools/                          doc crawling and headless screenshots
 ```
 
-## 다시 실행하기
+## Reproduce it
 
-코퍼스 원문 39건은 저장소에 넣지 않았습니다. Alibaba Cloud 공식 문서를 그대로 재배포하기보다, 목록과 수집 스크립트를 공개하고 각자 내려받는 방식이 안전하다고 판단했습니다. `corpus_en/manifest.json`에 39건의 슬러그와 원문 URL이 있습니다.
+The 39 corpus documents are not included. Rather than redistributing Alibaba Cloud's official documentation, the manifest and the collection scripts are published so anyone can fetch the same pages: `corpus_en/manifest.json` holds the 39 slugs and source URLs.
 
-필요한 것: Python 3.11+, `numpy`, `python-docx`, `certifi`, `Pillow`, bailian 액션을 지원하는 aliyun CLI, 그림 렌더링용 Node.js와 Chrome.
+Requires Python 3.11+, `numpy`, `python-docx`, `certifi`, `Pillow`, an aliyun CLI with the bailian action, plus Node.js and Chrome for figure rendering.
 
 ```bash
-# 0) 환경 변수 (본인 계정 값으로)
+# 0) environment variables (your own account values)
 export BAILIAN_WORKSPACE_ID=<workspace-id>
 export BAILIAN_MAAS_ENDPOINT=https://<workspace-id>.ap-southeast-1.maas.aliyuncs.com
 export ALIYUN_PROFILE=<aliyun-cli-profile>
-export DASHSCOPE_API_KEY=<api-key>        # 앱의 답변 생성용
+export DASHSCOPE_API_KEY=<api-key>        # for the app's answer generation
 
-# 1) 코퍼스 수집 (영어 공식 문서 → docx/pdf/md)
+# 1) collect the corpus (English official docs -> docx/pdf/md)
 python3 tools/crawl_en_docs.py
 python3 build_corpus_en.py
 
-# 2) 업로드 → 지식베이스 3개 → 통계 → 평가 → 자체 파이프라인 → 앱
-#    본문 "부록: 재현 명령" 참고
+# 2) upload -> 3 knowledge bases -> stats -> evaluation -> custom pipeline -> app
+#    see "Appendix: reproduce it" in the post
 
-# 3) 앱 설정
-cp app/config.example.json app/config.json   # workspace_id, index_id, base_url 채우기
-python3 app/server.py                        # http://127.0.0.1:8765
+# 3) app config
+cp app/config.example.json app/config.json   # fill in workspace_id, index_id, base_url
+python3 app/server.py                        # http://127.0.0.1:8765 — add ?lang=en for the English UI
 
-# 4) 그림 다시 만들기
+# 4) rebuild the figures
 python3 docs/make_figures.py && python3 docs/make_figures2.py && python3 docs/make_figures3.py
-node tools/shot.mjs "file://$PWD/docs/figures/eval_chart.html" /tmp/fig_eval_chart 1440
+node tools/shot.mjs "file://$PWD/docs/figures_en/eval_chart.html" /tmp/fig_eval_chart 1440
 ```
 
-워드 문서를 만드는 `docs/build_docx.py`는 서식 템플릿이 되는 별도 docx를 쓰기 때문에 저장소에 포함하지 않았습니다. 완성본은 `docx/rag-week1-blog-en.docx`에 있습니다.
+The Word builders (`docs/build_docx.py`, `docs/build_docx_en.py`) use a separate style-template docx, so they are not included; the finished files are in `docx/`. The Korean generators in `docs/make_figures*.py` produce the Korean labels; `docs/figures_en/` holds the English translations of those figure sources, with identical numbers.
 
-## 민감정보 처리
+## Masking
 
-공개 저장소에 맞게 다음을 가리거나 뺐습니다.
+- Workspace ID, vector-store instance ID, tenant number, category/file IDs and knowledge base index IDs are masked or replaced with name-based labels (`kb-c600` and similar). The workspace-scoped endpoint is read from an environment variable.
+- No API keys, AccessKeys or signed upload URLs are present.
+- The browser bookmarks bar and the account avatar were removed from the console screenshot.
+- Archives from the earlier Chinese-language run (corpus, evaluation, screenshots) are excluded.
 
-- 워크스페이스 ID, 벡터 저장 인스턴스 ID, 테넌트 번호, 카테고리·파일 ID, 지식베이스 인덱스 ID → 마스킹 또는 이름 기반 표기(`kb-c600` 등)로 대체
-- 워크스페이스 전용 엔드포인트 → 환경 변수로 분리
-- API 키·AccessKey·서명된 업로드 URL → 원본에도 포함하지 않았고, 저장소에도 없음
-- 콘솔 스크린샷의 브라우저 북마크바와 계정 아바타 → 잘라내거나 가림
-- 중국어로 진행했던 초기 실습의 코퍼스·평가·스크린샷 아카이브 → 제외
+Figures and both Word documents were re-rendered with the masked values; the evaluation numbers and per-question results are unchanged. The English figures are translations of the Korean ones with identical numbers, and the English app screenshots come from a live run against the same knowledge base.
 
-그림과 워드 문서도 마스킹된 값으로 다시 렌더링했습니다. 평가 숫자와 문항별 결과는 그대로입니다.
+## Sources and limits
 
-## 출처와 한계
-
-- 코퍼스: Alibaba Cloud Model Studio 영어 공식 문서 39건 (`corpus_en/manifest.json`의 URL). 고객 데이터는 쓰지 않았습니다.
-- 질문 40개와 정답 문서는 실습용으로 직접 만든 세트입니다. 실제 서비스의 검색 품질을 대표하지 않습니다.
-- 콘솔 화면은 Models 페이지 한 장뿐입니다. 이 계정에서는 지식베이스 콘솔 UI가 열리지 않아 업로드·인덱스·검색을 OpenAPI로 진행했고, 터미널 그림은 실제 실행 로그를 옮긴 것입니다.
-- 비용은 집계하지 않았습니다.
+- Corpus: 39 English official Alibaba Cloud Model Studio documents (URLs in `corpus_en/manifest.json`). No customer data was used.
+- The 40 questions and gold documents are a lab set built for this exercise and do not represent production retrieval quality.
+- The console evidence is a single Models-page screenshot. The knowledge base console UI does not open on this account, so upload, indexing and retrieval went through OpenAPI; the terminal figures are transcriptions of real run logs.
+- Costs were not tallied.

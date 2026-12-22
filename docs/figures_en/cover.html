@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  body{width:1440px;height:810px;overflow:hidden}
+  .wrap{padding:72px 76px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+  h1{margin:20px 0 14px;font-size:64px;line-height:1.12;letter-spacing:-.03em}
+  .lead{font-size:19px;max-width:920px;margin:0}
+  .kpis{display:flex;gap:14px;margin-top:34px}
+  .kpi{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px rgba(20,22,58,.05)}
+  .kpi b{display:block;font-family:var(--en);font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .kpi span{font-size:13px;color:var(--ink2)}
+  .kpi .bar{height:4px;border-radius:18px 18px 0 0;background:var(--grad);margin:-16px -18px 14px}
+  .pipe{display:flex;align-items:stretch;gap:10px}
+  .pipe .step{padding-bottom:16px}
+  .pipe .step h3{font-size:15px}
+  .pipe .step p{font-size:12.5px}
+  .meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink3);margin-top:18px}
+  .meta i{width:6px;height:6px;border-radius:50%;background:var(--violet);display:block}
+</style>
+</head><body><div class="wrap">
+  <div>
+    <div class="eyebrow"><i></i>ALIBABA CLOUD · MODEL STUDIO LAB</div>
+    <h1>RAG Week 1 Lab<br><span>Retrieval Quality, in Numbers</span></h1>
+    <p class="lead">We loaded 39 official English documents and measured recall@k on 40 questions while varying chunk size, candidate count, rerank, and threshold. The managed knowledge base and a custom vector pipeline were tested on the same questions.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="bar"></div><b>39</b><span>Public English docs (docx · pdf · md)</span></div>
+      <div class="kpi"><div class="bar"></div><b>3</b><span>Knowledge bases (chunks 300 · 600 · 1000)</span></div>
+      <div class="kpi"><div class="bar"></div><b>40</b><span>Eval questions (Korean 30 · English 10)</span></div>
+      <div class="kpi"><div class="bar"></div><b>14</b><span>Managed retrieval settings compared</span></div>
+      <div class="kpi"><div class="bar"></div><b style="font-size:22px;line-height:38px">0.950 → 0.775</b><span>recall@1 (managed → custom pipeline)</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="pipe">
+      <div class="step"><div class="bar"></div><div class="num">1</div><h3>Collect documents</h3><p>Convert 39 official English docs to docx · pdf · md</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="bar"></div><div class="num">2</div><h3>Chunking · embedding</h3><p>Paragraph-level chunks, text-embedding vectors</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="bar"></div><div class="num">3</div><h3>Hybrid retrieval</h3><p>Gather candidates with vector + keyword search</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="bar"></div><div class="num">4</div><h3>Rerank</h3><p>Re-order only the top candidates</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="bar"></div><div class="num">5</div><h3>Answer generation</h3><p>qwen-plus streams answers with cited sources</p></div>
+    </div>
+    <div class="meta"><i></i>2026-12-18 · ap-southeast-1 · managed KB(text-embedding-v2 + gte-rerank-hybrid) vs custom pipeline(text-embedding-v4 + qwen3-rerank)</div>
+  </div>
+</div></body></html>

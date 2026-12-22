@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>ERROR ANALYSIS · missed questions</div>
+  <h1>The baseline got <span>2 questions wrong</span></h1>
+  <p class="lead">recall@1 0.950 means rank 1 was not the gold document on 2 of 40 questions. No question had its gold document missing from the Top5 results.</p>
+  <table>
+    <thead><tr><th>ID</th><th>Question</th><th>Gold document</th><th>Gold rank</th><th>Document at rank 1</th><th>Custom pipeline</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>ko01</b></td>
+        <td style="font-size:13px">How should I diagnose and improve knowledge base search results when irrelevant documents are mixed in?</td>
+        <td><span class="pill ok">kb01-rag-optimization</span></td>
+        <td class="num">Rank 2</td>
+        <td><span class="pill warn">kb15-search-filters</span></td>
+        <td class="num">Rank 2</td>
+      </tr>
+      <tr>
+        <td><b>ko13</b></td>
+        <td style="font-size:13px">Tell me how to filter the search scope by document tags in Knowledge Chat.</td>
+        <td><span class="pill ok">kb14-knowledge-chat-api</span></td>
+        <td class="num">Rank 2</td>
+        <td><span class="pill warn">ag01-agent-application</span></td>
+        <td class="num">Rank 5</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="band">
+    <div class="note"><b>Pattern 1 · topic overlap</b><span>ko01 asks "How should I diagnose and improve knowledge base search results when irrelevant documents are mixed in?" yet kb15-search-filters comes back at rank 1 instead. The two documents use the same words, so the embeddings are judged to be close.</span></div>
+    <div class="note"><b>Pattern 2 · a question points at two documents</b><span>ko13 has 2 gold documents, so it splits between kb14-knowledge-chat-api and kb15-search-filters. This is also a limit of an evaluation set that allows only one gold document.</span></div>
+    <div class="note"><b>Custom pipeline</b><span>It did not lift the 2 questions the baseline got wrong into rank 1 either. Instead, 7 questions the baseline had right lost their rank 1 spot. Overall r@1 is 0.775 for this pipeline. The strengths and the weaknesses of rank re-ordering both show up here.</span></div>
+  </div>
+  <p class="foot">Sources: eval/results/c600_rerank_top5.json · eval/results/custom_c600_rerank.json (40 questions, document level)</p>
+</div></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>ARCHITECTURE · custom vector pipeline</div>
+  <h1>Managed KB vs <span>custom pipeline</span> A/B</h1>
+  <p class="lead">I compared both paths on the same corpus and the same 40 questions. The custom pipeline lets you pick the embedding and rerank models yourself, a workaround for the fixed v2 embedding on the international site.</p>
+
+  <div class="flow">
+    <div class="step"><div class="bar"></div><div class="num">A</div>
+      <h3>Managed KB (rag-week1-en-c600)</h3>
+      <p>Model Studio manages chunking, embedding, storage, and retrieval. text-embedding-v2 + gte-rerank-hybrid are fixed.</p>
+      <span class="tag">4,082 chunks</span>
+    </div>
+    <div class="arrow">vs</div>
+    <div class="step"><div class="bar"></div><div class="num">B</div>
+      <h3>Custom pipeline (custom c600)</h3>
+      <p>Own paragraph-level chunking (600/100) → text-embedding-v4 (1024 dimensions) → NumPy cosine Top-20 → qwen3-rerank Top-5.</p>
+      <span class="tag">5,909 chunks</span>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="note"><b>Managed strengths</b><span>Parsing (tables, images), incremental indexing, hybrid search, and monitoring come built in. The operational burden is the lowest.</span></div>
+    <div class="note"><b>Choice in the custom pipeline</b><span>You can pick embedding v4 and rerank qwen3-rerank yourself, a workaround for the fixed v2 embedding on the international site.</span></div>
+    <div class="note"><b>Results on the same question set</b><span>Managed r@1 0.950 · MRR 0.975, custom r@1 0.775 · MRR 0.847. Using dense vectors only, the custom pipeline trails the managed hybrid on Korean→English cross-lingual search.</span></div>
+    <div class="note"><b>Caveats</b><span>The custom pipeline has to implement parsing, storage, and incremental updates itself, and the vectors rely on a local NumPy file.</span></div>
+  </div>
+  <p class="foot">Sources: eval/results/c600_rerank_top5.json vs eval/results/custom_c600_rerank.json (40 questions, doc-level recall)</p>
+</div></body></html>

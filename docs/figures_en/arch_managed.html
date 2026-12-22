@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>ARCHITECTURE · MANAGED KNOWLEDGE BASE</div>
+  <h1>Model Studio <span>Managed RAG</span> Pipeline</h1>
+  <p class="lead">Korean and English questions → search 39 official English documents → Korean streaming answers. The whole path was automated through OpenAPI (bailian 2023-12-29, AK/SK) instead of the console UI.</p>
+
+  <div class="flow">
+    <div class="step"><div class="bar"></div><div class="num">1</div>
+      <h3>Corpus collection</h3>
+      <p>39 official English docs (DOCX 23 · PDF 10 · MD 6), 2,546,287 chars total. No customer data.</p>
+      <span class="tag">corpus_en/manifest.json</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="bar"></div><div class="num">2</div>
+      <h3>Data Center upload</h3>
+      <p>ApplyFileUploadLease → OSS PUT → AddFile → DescribeFile polling. Parser AUTO_SELECT.</p>
+      <span class="tag">39/39 PARSE_SUCCESS</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="bar"></div><div class="num">3</div>
+      <h3>Knowledge base index</h3>
+      <p>CreateIndex + SubmitIndexJob. ChunkSize 600 / Overlap 100, text-embedding-v2, gte-rerank-hybrid.</p>
+      <span class="tag">rag-week1-en-c600</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="bar"></div><div class="num">4</div>
+      <h3>Retrieve search</h3>
+      <p>Hybrid(Dense 20 + Sparse 20) candidates → rerank TopN 5, RerankMinScore 0.01.</p>
+      <span class="tag">4,082 chunks</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="bar"></div><div class="num">5</div>
+      <h3>Answer generation</h3>
+      <p>Retrieved chunks injected as [Reference documents] → qwen-plus streaming(SSE), [n] citations.</p>
+      <span class="tag">qwen-plus</span>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="note"><b>Auth paths</b><span>Upload, index, and search use the aliyun CLI + root AK profile(<profile>); generation, embedding, and rerank use the workspace API Key.</span></div>
+    <div class="note"><b>Region and workspace</b><span>ap-southeast-1(Singapore), workspace ws-********, vector store instance gp-********.</span></div>
+    <div class="note"><b>Blockers and workarounds</b><span>The knowledge base console UI is blocked on this account, so the whole path was automated through OpenAPI. bl knowledge commands are pinned to cn-beijing, so calls from Singapore return 401.</span></div>
+  </div>
+  <p class="foot">Sources: run logs from this lab (2026-12-18) · aliyun bailian OpenAPI 2023-12-29 · evidence/logs/*.log</p>
+</div></body></html>

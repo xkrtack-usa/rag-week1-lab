@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>BLOCKER · Parsing failure and workaround</div>
+  <h1>How we bypassed <span>parsing failure</span> on the 800,000-character pricing doc</h1>
+  <p class="lead">The model pricing document puts every region and every model into one table, so it runs past 800,000 characters. The PDF had not finished parsing after more than 80 minutes, and the full Markdown failed with a parsing error. An excerpt keeping only the sections used in the lab passed on the third attempt.</p>
+
+  <div class="term">
+    <div class="top"><i></i><i></i><i></i><span>zsh — rag-week1</span></div>
+<pre><span class="d"># 1) The pricing document PDF(2.1MB) stayed in PARSING for over 80 minutes</span>
+$ aliyun bailian DescribeFile --FileId file_d25d7d89…
+  &quot;FileName&quot;:&quot;md05-model-pricing.pdf&quot;, &quot;SizeInBytes&quot;:2108719,
+  &quot;Status&quot;:&quot;PARSING&quot;, &quot;Parser&quot;:&quot;DOCMIND&quot;
+
+<span class="d"># 2) Same content converted to Markdown(803,902 bytes) and re-uploaded → parsing failed</span>
+$ CORPUS_DIR=corpus_en python3 kb_upload.py md05-model-pricing
+[parse] md05-model-pricing.md -&gt; INIT
+[parse] md05-model-pricing.md -&gt; <span class="c">PARSE_FAILED</span>
+parsed 38/39
+  &quot;Status&quot;:&quot;<span class="c">PARSE_FAILED</span>&quot;, &quot;ParseErrorMessage&quot;:&quot;DataCenter_Parsing_GetResultException&quot;
+
+<span class="d"># 3) Re-uploaded an excerpt(196KB) keeping only the sections used in the lab</span>
+$ CORPUS_DIR=corpus_en python3 kb_upload.py md05-model-pricing
+[parse] md05-model-pricing.md -&gt; INIT
+[parse] md05-model-pricing.md -&gt; <span class="c">PARSE_SUCCESS</span>
+parsed 39/39</pre>
+  </div>
+
+  <div class="band">
+    <div class="note"><b>Why we trimmed it</b><span>The excerpt keeps only the Qwen text generation, embedding, rerank, and cost control sections. The full table is kept as-is in corpus_en/md05-model-pricing.full.md.</span></div>
+    <div class="note"><b>Evaluation set impact</b><span>The gold document for the pricing question (ko23) is still md05-model-pricing, so the evaluation set was not changed.</span></div>
+    <div class="note"><b>Lesson</b><span>Document size in a knowledge base runs straight into parser limits. Splitting large tables at the document level is safer.</span></div>
+  </div>
+  <p class="foot">Sources: evidence/logs/upload_md05_full_md_fail.log · upload_md05_excerpt_ok.log · evidence/describe_file_md05.json</p>
+</div></body></html>

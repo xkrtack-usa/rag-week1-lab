@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>LANGUAGE · Korean vs English</div>
+  <h1>Cross-lingual retrieval <span>performance gap</span></h1>
+  <p class="lead">The corpus is English documents; the questions are 30 Korean and 10 English. At baseline, Korean r@1 is 0.933, while English r@1 reaches 1.000 exactly.</p>
+  <table>
+    <thead><tr><th>Setting</th><th>Overall r@1</th><th>Korean r@1</th><th>English r@1</th><th>Overall r@5</th><th>MRR</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Baseline (chunk 600 · rerank Top5)</b></td>
+        <td class="num">0.950</td>
+        <td class="num">0.933</td>
+        <td class="num">1.000</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>Chunk 300</b></td>
+        <td class="num">0.950</td>
+        <td class="num">0.967</td>
+        <td class="num">0.900</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>Chunk 1000</b></td>
+        <td class="num">0.975</td>
+        <td class="num">0.967</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>Rerank OFF</b></td>
+        <td class="num">0.825</td>
+        <td class="num">0.800</td>
+        <td class="num">0.900</td>
+        <td class="num">0.925</td>
+        <td class="num">0.886</td>
+      </tr>
+      <tr>
+        <td><b>Vector search only</b></td>
+        <td class="num">0.950</td>
+        <td class="num">0.933</td>
+        <td class="num">1.000</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>Keyword search only</b></td>
+        <td class="num">0.700</td>
+        <td class="num">0.600</td>
+        <td class="num">1.000</td>
+        <td class="num">0.725</td>
+        <td class="num">0.705</td>
+      </tr>
+      <tr>
+        <td><b>Custom pipeline</b></td>
+        <td class="num">0.775</td>
+        <td class="num">0.700</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+        <td class="num">0.847</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="band">
+    <div class="note"><b>Cross-lingual retrieval</b><span>The corpus is English documents, while the questions mix Korean and English. Korean questions need the embedding model to align meaning across languages, and they must find wording in the documents that is not in the question, which makes them harder.</span></div>
+    <div class="note"><b>The role of rerank</b><span>Korean r@1 falls to 0.800 when rerank is off. The step that re-orders what retrieval produced matters more in the cross-lingual case.</span></div>
+    <div class="note"><b>Limits of keyword search</b><span>Korean r@1 is just 0.600 with keyword search only, because Korean questions share almost no words with the English documents.</span></div>
+  </div>
+  <p class="foot">Sources: eval/results/*.json (30 Korean questions, 10 English questions · document-level recall)</p>
+</div></body></html>

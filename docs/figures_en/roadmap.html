@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>ROADMAP · WEEK 1</div>
+  <h1>Week 1 Lab <span>End-to-End Flow</span></h1>
+  <p class="lead">Instead of stopping at "I built a RAG", I spent a week practicing how to measure retrieval quality with numbers and pick settings. Every stage shares the same corpus and the same question set.</p>
+  <div class="flow">
+    <div class="step"><div class="bar"></div><div class="num">D0</div>
+      <h3>Pre-flight checks</h3><p>Check bl CLI version, auth, and region; issue a workspace API key</p><span class="tag">Done</span></div>
+    <div class="step"><div class="bar"></div><div class="num">D1</div>
+      <h3>Corpus and KB</h3><p>Collect and convert 39 public English docs, upload, index 3 KBs by chunk size</p><span class="tag">Done</span></div>
+    <div class="step"><div class="bar"></div><div class="num">D2</div>
+      <h3>Evaluation set</h3><p>Define 40 questions and gold documents, measure recall@k across 14 settings</p><span class="tag">Done</span></div>
+  </div>
+  <div class="flow">
+    <div class="step"><div class="bar"></div><div class="num">D3</div>
+      <h3>Custom pipeline</h3><p>Paragraph chunking + text-embedding-v4 + qwen3-rerank A/B</p><span class="tag">Done</span></div>
+    <div class="step"><div class="bar"></div><div class="num">D4</div>
+      <h3>Q&A app</h3><p>Retrieve → qwen-plus streaming answers, source cards</p><span class="tag">Done</span></div>
+    <div class="step"><div class="bar"></div><div class="num">D5</div>
+      <h3>Report</h3><p>Retrieval-quality experiment tables and the blog post document</p><span class="tag">Done</span></div>
+  </div>
+  <div class="band">
+    <div class="note"><b>Baseline first</b><span>Before changing any settings, I fixed the 40 questions (Korean 30, English 10) and their gold documents. Without that, you cannot tell whether a new chunk size really helped or just got lucky.</span></div>
+    <div class="note"><b>Managed vs custom</b><span>The Model Studio managed KB and a vector pipeline I built myself were compared on the same questions.</span></div>
+    <div class="note"><b>Deliverables</b><span>Experiment tables, architecture and data figures, terminal evidence, app screenshots, blog post document.</span></div>
+  </div>
+  <p class="foot">Sources: 2026-12-18 lab run records · eval/results/*.json · evidence/*.json</p>
+</div></body></html>

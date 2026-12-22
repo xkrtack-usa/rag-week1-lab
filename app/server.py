@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -34,6 +35,17 @@ SYSTEM_PROMPT = (
     "아래 [참고 문서]에 있는 내용만 사용해서 답하세요. 문서에 없는 내용은 모른다고 말하세요.\n"
     "답변 마지막에는 사용한 문서 번호를 [1][2] 형식으로 인용하세요."
 )
+SYSTEM_PROMPT_EN = (
+    "You are an English assistant that answers from the official Alibaba Cloud Model Studio documentation.\n"
+    "Use only what is in the [Reference documents] below. If something is not in the documents, say you do not know.\n"
+    "At the end of the answer, cite the document numbers you used in the form [1][2]."
+)
+PROMPTS = {"ko": SYSTEM_PROMPT, "en": SYSTEM_PROMPT_EN}
+
+
+def lang_of(path: str) -> str:
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(path).query)
+    return "en" if query.get("lang") == ["en"] else "ko"
 
 
 def api_key() -> str:
@@ -136,10 +148,11 @@ def end_stream(handler: BaseHTTPRequestHandler):
     handler.wfile.flush()
 
 
-def build_context(nodes):
+def build_context(nodes, lang="ko"):
+    label = "Document" if lang == "en" else "문서"
     blocks = []
     for i, n in enumerate(nodes, 1):
-        blocks.append(f"[{i}] 문서: {n['doc_name']} / {n['title']}\n{n['content']}")
+        blocks.append(f"[{i}] {label}: {n['doc_name']} / {n['title']}\n{n['content']}")
     return "\n\n".join(blocks)
 
 
@@ -160,7 +173,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         route = self.path.split("?", 1)[0]
         if route in ("/", "/index.html"):
-            body = (BASE / "index.html").read_bytes()
+            page = "index_en.html" if lang_of(self.path) == "en" else "index.html"
+            body = (BASE / page).read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -180,8 +194,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         payload = json.loads(self.rfile.read(length) or b"{}")
+        route = self.path.split("?", 1)[0]
+        lang = lang_of(self.path)
 
-        if self.path == "/api/search":
+        if route == "/api/search":
             try:
                 nodes, ms = retrieve(payload.get("query", ""))
                 self._send_json({"nodes": nodes, "total": len(nodes), "cost_time": ms})
@@ -189,7 +205,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json({"error": str(exc)}, 500)
             return
 
-        if self.path != "/api/ask":
+        if route != "/api/ask":
             self._send_json({"error": "not found"}, 404)
             return
 
@@ -223,9 +239,10 @@ class Handler(BaseHTTPRequestHandler):
             sse(self, {"type": "usage", "usage": {"retrieve_ms": ms}})
 
             sse(self, {"type": "step", "step": "generate", "step_change": "generate"})
+            ref, ask = ("Reference documents", "Question") if lang == "en" else ("참고 문서", "질문")
             messages = [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"[참고 문서]\n{build_context(nodes)}\n\n[질문]\n{question}"},
+                {"role": "system", "content": PROMPTS[lang]},
+                {"role": "user", "content": f"[{ref}]\n{build_context(nodes, lang)}\n\n[{ask}]\n{question}"},
             ]
             resp = post_json("/compatible-mode/v1/chat/completions", {
                 "model": CFG.get("model", "qwen-plus"),

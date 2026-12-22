@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>PIPELINE · UPLOAD AND INDEXING</div>
+  <h1>39 documents uploaded → <span>3 knowledge bases</span> built</h1>
+  <p class="lead">Uploads ran in parallel with 4 workers, and knowledge bases differing only in chunk size (300/600/1000) were built from the same document IDs to set up the A/B comparison.</p>
+
+  <div class="term">
+    <div class="top"><i></i><i></i><i></i><span>zsh — rag-week1</span></div>
+<pre><span class="d"># Upload: lease → PUT → AddFile → poll until parsing completes (4 workers)</span>
+$ CORPUS_DIR=corpus_en python3 kb_upload.py
+[lease] kb03-auto-tag.docx (22895 bytes)
+[lease] kb04-wiki-best-practice.md (25567 bytes)
+[lease] kb01-rag-optimization.docx (18404 bytes)
+[lease] kb02-multi-turn-chat.pdf (357601 bytes)
+[parse] kb01-rag-optimization.docx -&gt; <span class="c">PARSE_SUCCESS</span>
+[parse] kb03-auto-tag.docx -&gt; <span class="c">PARSE_SUCCESS</span>
+...
+parsed 39/39
+
+<span class="d"># Create knowledge base (chunk 600 / overlap 100)</span>
+$ CORPUS_DIR=corpus_en python3 kb_create.py rag-week1-en-c600 600 100
+[create] rag-week1-en-c600 chunk=600 overlap=100 docs=39
+[created] index_id=kb-c600
+[submitted] job_id=d898d84ef341416cb574586bb1f723de
+[job] rag-week1-en-c600 -&gt; <span class="c">COMPLETED</span>
+
+<span class="d"># 2 more for the chunk-size A/B</span>
+$ CORPUS_DIR=corpus_en python3 kb_create.py rag-week1-en-c300 300 50    # kb-c300
+$ CORPUS_DIR=corpus_en python3 kb_create.py rag-week1-en-c1000 1000 150    # kb-c1000</pre>
+  </div>
+
+  <div class="band">
+    <div class="note"><b>Upload</b><span>39 documents uploaded with 4 workers in parallel; only documents that finished parsing went into the index.</span></div>
+    <div class="note"><b>Model limits</b><span>The international site does not accept text-embedding-v4 / qwen3-rerank-hybrid. Pinned to v2 + gte-rerank-hybrid.</span></div>
+    <div class="note"><b>Chunk counts</b><span>c1000 2,455 · c300 8,197 · c600 4,082 (across 39 documents, ListChunks totals).</span></div>
+  </div>
+  <p class="foot">Sources: evidence/logs/upload_en.log · evidence/logs/kb_*.log · evidence/kb_stats.json</p>
+</div></body></html>
