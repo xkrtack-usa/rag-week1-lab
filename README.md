@@ -1,4 +1,6 @@
-[English version](README.en.md) · [Word 버전 (.docx)](docx/rag-week1-blog-en.docx) · 계정·리소스 식별자는 마스킹했습니다.# RAG 1주차 실습: 검색 품질을 숫자로 재기
+[English version](README.en.md) · [Word 버전 (.docx)](docx/rag-week1-blog-en.docx) · 계정·리소스 식별자는 마스킹했습니다.
+
+# RAG 1주차 실습: 검색 품질을 숫자로 재기
 
 알리바바 클라우드 Model Studio에 영어 공개 문서 39건을 넣고, 한국어와 영어 질문 40개로 검색 설정 16가지를 비교한 기록입니다.
 
