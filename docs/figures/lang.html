@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>LANGUAGE · 한국어 vs 영어</div>
+  <h1>교차언어 검색 <span>성능 차이</span></h1>
+  <p class="lead">코퍼스는 영어 문서, 질문은 한국어 30개와 영어 10개입니다. 기준 설정에서 한국어 r@1은 0.933, 영어 r@1은 1.000입니다.</p>
+  <table>
+    <thead><tr><th>설정</th><th>전체 r@1</th><th>한국어 r@1</th><th>영어 r@1</th><th>전체 r@5</th><th>MRR</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>기준 (청크 600 · 리랭크 Top5)</b></td>
+        <td class="num">0.950</td>
+        <td class="num">0.933</td>
+        <td class="num">1.000</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>청크 300</b></td>
+        <td class="num">0.950</td>
+        <td class="num">0.967</td>
+        <td class="num">0.900</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>청크 1000</b></td>
+        <td class="num">0.975</td>
+        <td class="num">0.967</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>리랭크 OFF</b></td>
+        <td class="num">0.825</td>
+        <td class="num">0.800</td>
+        <td class="num">0.900</td>
+        <td class="num">0.925</td>
+        <td class="num">0.886</td>
+      </tr>
+      <tr>
+        <td><b>벡터 검색만</b></td>
+        <td class="num">0.950</td>
+        <td class="num">0.933</td>
+        <td class="num">1.000</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>키워드 검색만</b></td>
+        <td class="num">0.700</td>
+        <td class="num">0.600</td>
+        <td class="num">1.000</td>
+        <td class="num">0.725</td>
+        <td class="num">0.705</td>
+      </tr>
+      <tr>
+        <td><b>자체 파이프라인</b></td>
+        <td class="num">0.775</td>
+        <td class="num">0.700</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+        <td class="num">0.847</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="band">
+    <div class="note"><b>교차언어 검색</b><span>코퍼스는 영어 문서이고 질문은 한국어·영어가 섞여 있습니다. 한국어 질문은 임베딩 모델이 언어 간 의미를 맞춰 주어야 하고, 질문에 없는 표현을 문서에서 찾아야 해서 더 어렵습니다.</span></div>
+    <div class="note"><b>리랭크의 역할</b><span>리랭크를 끄면 한국어 r@1이 0.800까지 떨어집니다. 검색 단계가 만든 순서를 다시 세우는 단계가 교차언어에서 더 중요합니다.</span></div>
+    <div class="note"><b>키워드 검색의 한계</b><span>키워드 검색만 쓰면 한국어 r@1이 0.600입니다. 한국어 질문에는 영어 문서와 겹치는 단어가 거의 없기 때문입니다.</span></div>
+  </div>
+  <p class="foot">출처: eval/results/*.json (한국어 30문항, 영어 10문항 · 문서 단위 recall)</p>
+</div></body></html>

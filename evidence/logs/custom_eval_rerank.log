@@ -1,0 +1,104 @@
+[embed] 1/1
+[ko01] rank=2 top1=kb15-search-filters
+[embed] 1/1
+[ko02] rank=1 top1=kb01-rag-optimization
+[embed] 1/1
+[ko03] rank=1 top1=kb02-multi-turn-chat
+[embed] 1/1
+[ko04] rank=1 top1=kb03-auto-tag
+[embed] 1/1
+[ko05] rank=1 top1=kb08-rag-wiki
+[embed] 1/1
+[ko06] rank=1 top1=kb05-knowledge-as-memory
+[embed] 1/1
+[ko07] rank=1 top1=kb06-dataset-connection
+[embed] 1/1
+[ko08] rank=1 top1=kb07-data-sync-guide
+[embed] 1/1
+[ko09] rank=1 top1=kb10-knowledge-base-billing
+[embed] 1/1
+[ko10] rank=3 top1=kb02-multi-turn-chat
+[embed] 1/1
+[ko11] rank=3 top1=kb17-cli-knowledge
+[embed] 1/1
+[ko12] rank=4 top1=ag01-agent-application
+[embed] 1/1
+[ko13] rank=5 top1=kb01-rag-optimization
+[embed] 1/1
+[ko14] rank=1 top1=kb15-search-filters
+[embed] 1/1
+[ko15] rank=1 top1=kb16-local-retrieval-rag
+[embed] 1/1
+[ko16] rank=1 top1=kb17-cli-knowledge
+[embed] 1/1
+[ko17] rank=2 top1=kb16-local-retrieval-rag
+[embed] 1/1
+[ko18] rank=2 top1=kb18-llamaindex-rag
+[embed] 1/1
+[ko19] rank=1 top1=md01-embedding
+[embed] 1/1
+[ko20] rank=None top1=kb17-cli-knowledge
+[embed] 1/1
+[ko21] rank=1 top1=md03-rate-limit
+[embed] 1/1
+[ko22] rank=1 top1=md04-error-code
+[embed] 1/1
+[ko23] rank=1 top1=md05-model-pricing
+[embed] 1/1
+[ko24] rank=1 top1=md07-streaming
+[embed] 1/1
+[ko25] rank=1 top1=md08-context-cache
+[embed] 1/1
+[ko26] rank=4 top1=md04-error-code
+[embed] 1/1
+[ko27] rank=1 top1=md13-function-calling
+[embed] 1/1
+[ko28] rank=1 top1=ag02-file-qa
+[embed] 1/1
+[ko29] rank=1 top1=ag04-mcp-faq
+[embed] 1/1
+[ko30] rank=1 top1=ag07-agent-eval-grader
+[embed] 1/1
+[en01] rank=1 top1=kb01-rag-optimization
+[embed] 1/1
+[en02] rank=1 top1=kb10-knowledge-base-billing
+[embed] 1/1
+[en03] rank=1 top1=kb12-create-index-api
+[embed] 1/1
+[en04] rank=1 top1=md03-rate-limit
+[embed] 1/1
+[en05] rank=1 top1=md06-text-generation
+[embed] 1/1
+[en06] rank=1 top1=ag03-workflow-invoke
+[embed] 1/1
+[en07] rank=1 top1=ag01-agent-application
+[embed] 1/1
+[en08] rank=1 top1=ag05-managed-agents-quickstart
+[embed] 1/1
+[en09] rank=1 top1=ag06-cli-finetune
+[embed] 1/1
+[en10] rank=1 top1=md09-deep-thinking
+{
+  "all": {
+    "n": 40,
+    "recall@1": 0.775,
+    "recall@3": 0.9,
+    "recall@5": 0.975,
+    "mrr": 0.847
+  },
+  "en": {
+    "n": 10,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0
+  },
+  "ko": {
+    "n": 30,
+    "recall@1": 0.7,
+    "recall@3": 0.867,
+    "recall@5": 0.967,
+    "mrr": 0.796
+  }
+}
+saved /Users/alibaba/Documents/Qoder/2026-12-18/854f1b74/eval/results/custom_c600_rerank.json

@@ -1,0 +1,382 @@
+[lease] kb03-auto-tag.docx (22895 bytes)
+[lease] kb04-wiki-best-practice.md (25567 bytes)
+[lease] kb01-rag-optimization.docx (18404 bytes)
+[lease] kb02-multi-turn-chat.pdf (357601 bytes)
+[put]   kb02-multi-turn-chat.pdf
+[put]   kb04-wiki-best-practice.md
+[put]   kb03-auto-tag.docx
+[put]   kb01-rag-optimization.docx
+[add]   kb01-rag-optimization.docx
+[add]   kb03-auto-tag.docx
+[add]   kb04-wiki-best-practice.md
+[add]   kb02-multi-turn-chat.pdf
+[parse] kb01-rag-optimization.docx -> INIT
+[parse] kb03-auto-tag.docx -> INIT
+[parse] kb04-wiki-best-practice.md -> INIT
+[parse] kb02-multi-turn-chat.pdf -> INIT
+[parse] kb01-rag-optimization.docx -> INIT
+[parse] kb04-wiki-best-practice.md -> INIT
+[parse] kb03-auto-tag.docx -> INIT
+[parse] kb02-multi-turn-chat.pdf -> INIT
+[parse] kb01-rag-optimization.docx -> PARSE_SUCCESS
+[lease] kb05-knowledge-as-memory.docx (24150 bytes)
+[parse] kb03-auto-tag.docx -> PARSE_SUCCESS
+[lease] kb06-dataset-connection.pdf (486511 bytes)
+[parse] kb04-wiki-best-practice.md -> PARSE_SUCCESS
+[lease] kb07-data-sync-guide.docx (15060 bytes)
+[parse] kb02-multi-turn-chat.pdf -> PARSE_SUCCESS
+[lease] kb08-rag-wiki.docx (16006 bytes)
+[put]   kb05-knowledge-as-memory.docx
+[put]   kb07-data-sync-guide.docx
+[put]   kb06-dataset-connection.pdf
+[put]   kb08-rag-wiki.docx
+[add]   kb05-knowledge-as-memory.docx
+[add]   kb07-data-sync-guide.docx
+[add]   kb08-rag-wiki.docx
+[add]   kb06-dataset-connection.pdf
+[parse] kb05-knowledge-as-memory.docx -> INIT
+[parse] kb07-data-sync-guide.docx -> INIT
+[parse] kb08-rag-wiki.docx -> INIT
+[parse] kb06-dataset-connection.pdf -> INIT
+[parse] kb05-knowledge-as-memory.docx -> INIT
+[parse] kb07-data-sync-guide.docx -> INIT
+[parse] kb08-rag-wiki.docx -> INIT
+[parse] kb06-dataset-connection.pdf -> INIT
+[parse] kb05-knowledge-as-memory.docx -> PARSE_SUCCESS
+[lease] kb09-service-channels.md (17545 bytes)
+[parse] kb08-rag-wiki.docx -> PARSE_SUCCESS
+[lease] kb10-knowledge-base-billing.pdf (414740 bytes)
+[parse] kb07-data-sync-guide.docx -> PARSE_SUCCESS
+[lease] kb11-rag-api-overview.docx (16736 bytes)
+[parse] kb06-dataset-connection.pdf -> PARSING
+[put]   kb09-service-channels.md
+[put]   kb10-knowledge-base-billing.pdf
+[put]   kb11-rag-api-overview.docx
+[add]   kb09-service-channels.md
+[add]   kb11-rag-api-overview.docx
+[add]   kb10-knowledge-base-billing.pdf
+[parse] kb09-service-channels.md -> INIT
+[parse] kb11-rag-api-overview.docx -> INIT
+[parse] kb10-knowledge-base-billing.pdf -> INIT
+[parse] kb06-dataset-connection.pdf -> PARSING
+[parse] kb09-service-channels.md -> PARSING
+[parse] kb11-rag-api-overview.docx -> PARSING
+[parse] kb10-knowledge-base-billing.pdf -> PARSING
+[parse] kb06-dataset-connection.pdf -> PARSE_SUCCESS
+[lease] kb12-create-index-api.docx (24688 bytes)
+[put]   kb12-create-index-api.docx
+[add]   kb12-create-index-api.docx
+[parse] kb09-service-channels.md -> PARSE_SUCCESS
+[lease] kb13-knowledge-search-api.pdf (513884 bytes)
+[parse] kb11-rag-api-overview.docx -> PARSE_SUCCESS
+[lease] kb14-knowledge-chat-api.docx (22744 bytes)
+[parse] kb10-knowledge-base-billing.pdf -> PARSE_SUCCESS
+[lease] kb15-search-filters.docx (32148 bytes)
+[put]   kb13-knowledge-search-api.pdf
+[parse] kb12-create-index-api.docx -> INIT
+[put]   kb14-knowledge-chat-api.docx
+[put]   kb15-search-filters.docx
+[add]   kb14-knowledge-chat-api.docx
+[add]   kb15-search-filters.docx
+[add]   kb13-knowledge-search-api.pdf
+[parse] kb14-knowledge-chat-api.docx -> INIT
+[parse] kb15-search-filters.docx -> INIT
+[parse] kb13-knowledge-search-api.pdf -> INIT
+[parse] kb12-create-index-api.docx -> PARSING
+[parse] kb14-knowledge-chat-api.docx -> PARSING
+[parse] kb15-search-filters.docx -> PARSING
+[parse] kb13-knowledge-search-api.pdf -> PARSING
+[parse] kb12-create-index-api.docx -> PARSE_SUCCESS
+[lease] kb16-local-retrieval-rag.docx (17474 bytes)
+[put]   kb16-local-retrieval-rag.docx
+[add]   kb16-local-retrieval-rag.docx
+[parse] kb14-knowledge-chat-api.docx -> PARSE_SUCCESS
+[parse] kb15-search-filters.docx -> PARSING
+[lease] kb17-cli-knowledge.pdf (882993 bytes)
+[parse] kb13-knowledge-search-api.pdf -> PARSE_SUCCESS
+[lease] kb18-llamaindex-rag.md (11439 bytes)
+[put]   kb17-cli-knowledge.pdf
+[parse] kb16-local-retrieval-rag.docx -> INIT
+[put]   kb18-llamaindex-rag.md
+[add]   kb18-llamaindex-rag.md
+[add]   kb17-cli-knowledge.pdf
+[parse] kb18-llamaindex-rag.md -> INIT
+[parse] kb17-cli-knowledge.pdf -> INIT
+[parse] kb15-search-filters.docx -> PARSING
+[parse] kb16-local-retrieval-rag.docx -> PARSING
+[parse] kb18-llamaindex-rag.md -> PARSE_SUCCESS
+[lease] kb19-spring-ai-knowledge-base.docx (17712 bytes)
+[parse] kb17-cli-knowledge.pdf -> PARSING
+[put]   kb19-spring-ai-knowledge-base.docx
+[add]   kb19-spring-ai-knowledge-base.docx
+[parse] kb19-spring-ai-knowledge-base.docx -> INIT
+[parse] kb15-search-filters.docx -> PARSE_SUCCESS
+[lease] md01-embedding.pdf (334150 bytes)
+[parse] kb16-local-retrieval-rag.docx -> PARSE_SUCCESS
+[lease] md02-rerank.docx (15274 bytes)
+[put]   md01-embedding.pdf
+[put]   md02-rerank.docx
+[add]   md01-embedding.pdf
+[add]   md02-rerank.docx
+[parse] kb17-cli-knowledge.pdf -> PARSING
+[parse] md01-embedding.pdf -> INIT
+[parse] md02-rerank.docx -> INIT
+[parse] kb19-spring-ai-knowledge-base.docx -> INIT
+[parse] kb17-cli-knowledge.pdf -> PARSE_SUCCESS
+[lease] md03-rate-limit.pdf (1099340 bytes)
+[parse] md01-embedding.pdf -> PARSING
+[put]   md03-rate-limit.pdf
+[parse] md02-rerank.docx -> PARSING
+[add]   md03-rate-limit.pdf
+[parse] kb19-spring-ai-knowledge-base.docx -> PARSING
+[parse] md03-rate-limit.pdf -> INIT
+[parse] md01-embedding.pdf -> PARSE_SUCCESS
+[lease] md04-error-code.docx (81340 bytes)
+[parse] md02-rerank.docx -> PARSE_SUCCESS
+[lease] md05-model-pricing.pdf (2108719 bytes)
+[put]   md04-error-code.docx
+[put]   md05-model-pricing.pdf
+[add]   md04-error-code.docx
+[parse] kb19-spring-ai-knowledge-base.docx -> PARSE_SUCCESS
+[lease] md06-text-generation.docx (19062 bytes)
+[add]   md05-model-pricing.pdf
+[put]   md06-text-generation.docx
+[parse] md04-error-code.docx -> INIT
+[parse] md03-rate-limit.pdf -> INIT
+[add]   md06-text-generation.docx
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md06-text-generation.docx -> INIT
+[parse] md04-error-code.docx -> PARSING
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md06-text-generation.docx -> INIT
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md04-error-code.docx -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md06-text-generation.docx -> PARSING
+[parse] md04-error-code.docx -> PARSING
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md06-text-generation.docx -> PARSING
+[parse] md04-error-code.docx -> PARSING
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md06-text-generation.docx -> PARSE_SUCCESS
+[lease] md07-streaming.docx (16219 bytes)
+[put]   md07-streaming.docx
+[add]   md07-streaming.docx
+[parse] md07-streaming.docx -> INIT
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md04-error-code.docx -> PARSE_SUCCESS
+[lease] md08-context-cache.docx (35338 bytes)
+[parse] md05-model-pricing.pdf -> PARSING
+[put]   md08-context-cache.docx
+[add]   md08-context-cache.docx
+[parse] md08-context-cache.docx -> INIT
+[parse] md07-streaming.docx -> INIT
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md08-context-cache.docx -> PARSING
+[parse] md07-streaming.docx -> PARSING
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md08-context-cache.docx -> PARSING
+[parse] md07-streaming.docx -> PARSING
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md08-context-cache.docx -> PARSE_SUCCESS
+[lease] md09-deep-thinking.pdf (230383 bytes)
+[put]   md09-deep-thinking.pdf
+[parse] md07-streaming.docx -> PARSE_SUCCESS
+[lease] md10-structured-output.md (82772 bytes)
+[add]   md09-deep-thinking.pdf
+[put]   md10-structured-output.md
+[parse] md09-deep-thinking.pdf -> INIT
+[add]   md10-structured-output.md
+[parse] md10-structured-output.md -> INIT
+[parse] md03-rate-limit.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md09-deep-thinking.pdf -> INIT
+[parse] md10-structured-output.md -> INIT
+[parse] md03-rate-limit.pdf -> PARSE_SUCCESS
+[lease] md11-openai-compatible-chat.docx (11854 bytes)
+[parse] md05-model-pricing.pdf -> PARSING
+[put]   md11-openai-compatible-chat.docx
+[add]   md11-openai-compatible-chat.docx
+[parse] md11-openai-compatible-chat.docx -> INIT
+[parse] md09-deep-thinking.pdf -> PARSING
+[parse] md10-structured-output.md -> PARSE_SUCCESS
+[lease] md12-vision.docx (56985 bytes)
+[put]   md12-vision.docx
+[add]   md12-vision.docx
+[parse] md12-vision.docx -> INIT
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md11-openai-compatible-chat.docx -> INIT
+[parse] md09-deep-thinking.pdf -> PARSE_SUCCESS
+[lease] md13-function-calling.docx (27338 bytes)
+[put]   md13-function-calling.docx
+[add]   md13-function-calling.docx
+[parse] md13-function-calling.docx -> INIT
+[parse] md12-vision.docx -> INIT
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md11-openai-compatible-chat.docx -> PARSING
+[parse] md13-function-calling.docx -> PARSING
+[parse] md12-vision.docx -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md11-openai-compatible-chat.docx -> PARSE_SUCCESS
+[lease] ag01-agent-application.docx (23396 bytes)
+[put]   ag01-agent-application.docx
+[add]   ag01-agent-application.docx
+[parse] ag01-agent-application.docx -> INIT
+[parse] md13-function-calling.docx -> PARSING
+[parse] md12-vision.docx -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] ag01-agent-application.docx -> PARSING
+[parse] md13-function-calling.docx -> PARSE_SUCCESS
+[lease] ag02-file-qa.pdf (208293 bytes)
+[put]   ag02-file-qa.pdf
+[parse] md12-vision.docx -> PARSING
+[add]   ag02-file-qa.pdf
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] ag02-file-qa.pdf -> INIT
+[parse] ag01-agent-application.docx -> PARSE_SUCCESS
+[lease] ag03-workflow-invoke.docx (18874 bytes)
+[put]   ag03-workflow-invoke.docx
+[add]   ag03-workflow-invoke.docx
+[parse] ag03-workflow-invoke.docx -> INIT
+[parse] md12-vision.docx -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] ag02-file-qa.pdf -> PARSING
+[parse] ag03-workflow-invoke.docx -> PARSING
+[parse] md12-vision.docx -> PARSE_SUCCESS
+[lease] ag04-mcp-faq.md (21330 bytes)
+[put]   ag04-mcp-faq.md
+[add]   ag04-mcp-faq.md
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] ag02-file-qa.pdf -> PARSE_SUCCESS
+[lease] ag05-managed-agents-quickstart.docx (20781 bytes)
+[parse] ag04-mcp-faq.md -> INIT
+[put]   ag05-managed-agents-quickstart.docx
+[add]   ag05-managed-agents-quickstart.docx
+[parse] ag05-managed-agents-quickstart.docx -> INIT
+[parse] ag03-workflow-invoke.docx -> PARSE_SUCCESS
+[lease] ag06-cli-finetune.docx (36347 bytes)
+[put]   ag06-cli-finetune.docx
+[add]   ag06-cli-finetune.docx
+[parse] ag06-cli-finetune.docx -> INIT
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] ag04-mcp-faq.md -> PARSING
+[parse] ag05-managed-agents-quickstart.docx -> PARSING
+[parse] ag06-cli-finetune.docx -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] ag04-mcp-faq.md -> PARSE_SUCCESS
+[lease] ag07-agent-eval-grader.pdf (251186 bytes)
+[put]   ag07-agent-eval-grader.pdf
+[add]   ag07-agent-eval-grader.pdf
+[parse] ag05-managed-agents-quickstart.docx -> PARSE_SUCCESS
+[parse] ag07-agent-eval-grader.pdf -> INIT
+[parse] ag06-cli-finetune.docx -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] ag07-agent-eval-grader.pdf -> PARSING
+[parse] ag06-cli-finetune.docx -> PARSE_SUCCESS
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] ag07-agent-eval-grader.pdf -> PARSE_SUCCESS
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+[parse] md05-model-pricing.pdf -> PARSING
+parsed 38/39

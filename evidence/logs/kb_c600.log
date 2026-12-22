@@ -1,0 +1,21 @@
+[create] rag-week1-en-c600 chunk=600 overlap=100 docs=39
+[created] index_id=kb-c600
+[submitted] job_id=d898d84ef341416cb574586bb1f723de
+[job] rag-week1-en-c600 -> RUNNING
+[job] rag-week1-en-c600 -> RUNNING
+[job] rag-week1-en-c600 -> RUNNING
+[job] rag-week1-en-c600 -> RUNNING
+[job] rag-week1-en-c600 -> RUNNING
+[job] rag-week1-en-c600 -> RUNNING
+[job] rag-week1-en-c600 -> COMPLETED
+{
+  "index_id": "kb-c600",
+  "job_id": "d898d84ef341416cb574586bb1f723de",
+  "status": "COMPLETED",
+  "chunk_size": 600,
+  "overlap": 100,
+  "embedding": "text-embedding-v2",
+  "rerank": "gte-rerank-hybrid",
+  "rerank_min_score": 0.01,
+  "documents": 39
+}

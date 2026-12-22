@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>ERROR ANALYSIS · 못 맞힌 질문</div>
+  <h1>기준 설정이 <span>틀린 2문항</span></h1>
+  <p class="lead">recall@1 0.950는 40문항 중 2문항에서 1순위가 정답이 아니었다는 뜻입니다. Top5 안에 정답 문서가 아예 없었던 문항은 없었습니다.</p>
+  <table>
+    <thead><tr><th>ID</th><th>질문</th><th>정답 문서</th><th>정답 순위</th><th>1순위로 나온 문서</th><th>자체 파이프라인</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>ko01</b></td>
+        <td style="font-size:13px">지식베이스 검색 결과에 관련 없는 문서가 섞여 나올 때 어떻게 진단하고 개선해야 하나요?</td>
+        <td><span class="pill ok">kb01-rag-optimization</span></td>
+        <td class="num">2순위</td>
+        <td><span class="pill warn">kb15-search-filters</span></td>
+        <td class="num">2순위</td>
+      </tr>
+      <tr>
+        <td><b>ko13</b></td>
+        <td style="font-size:13px">지식 문답에서 문서 태그로 검색 범위를 필터링하는 방법을 알려주세요.</td>
+        <td><span class="pill ok">kb14-knowledge-chat-api</span></td>
+        <td class="num">2순위</td>
+        <td><span class="pill warn">ag01-agent-application</span></td>
+        <td class="num">5순위</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="band">
+    <div class="note"><b>패턴 1 · 주제 겹침</b><span>ko01은 "지식베이스 검색 결과에 관련 없는 문서가 섞여 나올 때 어떻게 진단하고 개선해야 하나요?"인데 kb15-search-filters 문서가 1순위로 나옵니다. 두 문서가 같은 단어를 쓰기 때문에 임베딩이 가깝다고 판단합니다.</span></div>
+    <div class="note"><b>패턴 2 · 질문이 두 문서를 가리킴</b><span>ko13는 정답 문서가 2건이라 kb14-knowledge-chat-api, kb15-search-filters로 갈립니다. 한 문서만 정답으로 둔 평가셋의 한계이기도 합니다.</span></div>
+    <div class="note"><b>자체 파이프라인</b><span>기준 설정이 틀린 2문항을 1순위로 올리지 못했습니다. 대신 기준 설정이 맞힌 문항 7건이 1순위에서 밀렸습니다. 전체 r@1은 0.775입니다. 순위 재조정의 강점과 약점이 함께 보입니다.</span></div>
+  </div>
+  <p class="foot">출처: eval/results/c600_rerank_top5.json · eval/results/custom_c600_rerank.json (질문 40개, 문서 단위)</p>
+</div></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>PIPELINE · 업로드와 인덱싱</div>
+  <h1>문서 39건 업로드 → <span>지식베이스 3개</span> 생성</h1>
+  <p class="lead">업로드는 4개 워커로 병렬 처리했고, 청크 크기만 바꾼 지식베이스(300/600/1000)를 같은 문서 ID로 만들어 A/B 비교 기반을 만들었습니다.</p>
+
+  <div class="term">
+    <div class="top"><i></i><i></i><i></i><span>zsh — rag-week1</span></div>
+<pre><span class="d"># 업로드: lease → PUT → AddFile → 파싱 완료까지 폴링 (4 workers)</span>
+$ CORPUS_DIR=corpus_en python3 kb_upload.py
+[lease] kb03-auto-tag.docx (22895 bytes)
+[lease] kb04-wiki-best-practice.md (25567 bytes)
+[lease] kb01-rag-optimization.docx (18404 bytes)
+[lease] kb02-multi-turn-chat.pdf (357601 bytes)
+[parse] kb01-rag-optimization.docx -&gt; <span class="c">PARSE_SUCCESS</span>
+[parse] kb03-auto-tag.docx -&gt; <span class="c">PARSE_SUCCESS</span>
+...
+parsed 39/39
+
+<span class="d"># 지식베이스 생성 (청크 600 / 오버랩 100)</span>
+$ CORPUS_DIR=corpus_en python3 kb_create.py rag-week1-en-c600 600 100
+[create] rag-week1-en-c600 chunk=600 overlap=100 docs=39
+[created] index_id=kb-c600
+[submitted] job_id=d898d84ef341416cb574586bb1f723de
+[job] rag-week1-en-c600 -&gt; <span class="c">COMPLETED</span>
+
+<span class="d"># 청크 크기 A/B용 2개 추가</span>
+$ CORPUS_DIR=corpus_en python3 kb_create.py rag-week1-en-c300 300 50    # kb-c300
+$ CORPUS_DIR=corpus_en python3 kb_create.py rag-week1-en-c1000 1000 150    # kb-c1000</pre>
+  </div>
+
+  <div class="band">
+    <div class="note"><b>업로드</b><span>4워커 병렬로 39건을 올렸고, 파싱이 끝난 문서만 인덱스에 넣었습니다.</span></div>
+    <div class="note"><b>모델 제약</b><span>국제 사이트는 text-embedding-v4 / qwen3-rerank-hybrid를 받지 않습니다. v2 + gte-rerank-hybrid로 고정.</span></div>
+    <div class="note"><b>청크 수</b><span>c1000 2,455개 · c300 8,197개 · c600 4,082개 (문서 39건 기준, ListChunks 합계).</span></div>
+  </div>
+  <p class="foot">출처: evidence/logs/upload_en.log · evidence/logs/kb_*.log · evidence/kb_stats.json</p>
+</div></body></html>

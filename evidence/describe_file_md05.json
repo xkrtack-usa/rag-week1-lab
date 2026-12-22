@@ -1,0 +1,38 @@
+{
+  "note": "DescribeFile responses captured during the 2026-12-18 run for md05-model-pricing (no credentials or signed URLs included).",
+  "pdf_stuck_parsing": {
+    "Status": 200,
+    "Message": "",
+    "RequestId": "01A288AD-E043-3CC5-9AC5-72EA26E2FECE",
+    "Data": {
+      "CategoryId": "cate_********",
+      "Status": "PARSING",
+      "FileType": "pdf",
+      "CreateTime": "2026-12-18 17:59:24",
+      "FileName": "md05-model-pricing.pdf",
+      "FileId": "file_********",
+      "SizeInBytes": 2108719,
+      "Parser": "DOCMIND"
+    },
+    "Code": "Success",
+    "Success": true
+  },
+  "md_full_parse_failed": {
+    "Status": 200,
+    "Message": "",
+    "RequestId": "01A288AD-DE4D-37FF-884B-D05FBBBF7D7E",
+    "Data": {
+      "CategoryId": "cate_********",
+      "Status": "PARSE_FAILED",
+      "ParseErrorMessage": "DataCenter_Parsing_GetResultException",
+      "FileType": "md",
+      "CreateTime": "2026-12-18 18:21:13",
+      "FileName": "md05-model-pricing.md",
+      "FileId": "file_********",
+      "SizeInBytes": 803902,
+      "Parser": "DOCMIND_DIGITAL"
+    },
+    "Code": "Success",
+    "Success": true
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>EVIDENCE · 지식베이스 3개</div>
+  <h1>청크 크기 A/B <span>지식베이스 현황</span></h1>
+  <p class="lead">같은 영어 문서 39건을 청크 설정만 바꿔 3개 지식베이스로 인덱싱했습니다. 청크가 작을수록 청크 수가 늘고, 검색 품질은 600에서 가장 안정적이었습니다.</p>
+  <table>
+    <thead><tr><th>지식베이스</th><th>ChunkSize</th><th>Overlap</th><th>문서</th><th>청크</th><th>문서당 청크</th><th>recall@1</th><th>recall@5</th><th>MRR</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>rag-week1-en-c600</b><br><span style="font-size:12px;color:var(--ink3)">index_id kb-c600</span></td>
+        <td class="num">600</td>
+        <td class="num">100</td>
+        <td class="num">39</td>
+        <td class="num">4,082</td>
+        <td class="num">104.7</td>
+        <td class="num">0.950</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>rag-week1-en-c300</b><br><span style="font-size:12px;color:var(--ink3)">index_id kb-c300</span></td>
+        <td class="num">300</td>
+        <td class="num">50</td>
+        <td class="num">39</td>
+        <td class="num">8,197</td>
+        <td class="num">210.2</td>
+        <td class="num">0.950</td>
+        <td class="num">1.000</td>
+        <td class="num">0.975</td>
+      </tr>
+      <tr>
+        <td><b>rag-week1-en-c1000</b><br><span style="font-size:12px;color:var(--ink3)">index_id kb-c1000</span></td>
+        <td class="num">1000</td>
+        <td class="num">150</td>
+        <td class="num">39</td>
+        <td class="num">2,455</td>
+        <td class="num">62.9</td>
+        <td class="num">0.975</td>
+        <td class="num">0.975</td>
+        <td class="num">0.975</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="band">
+    <div class="note"><b>임베딩·리랭크</b><span>3개 모두 text-embedding-v2 + gte-rerank-hybrid, RerankMinScore 0.01 (국제 사이트 기본값).</span></div>
+    <div class="note"><b>저장소</b><span>SinkType DEFAULT, 벡터 저장 인스턴스 gp-******** (ap-southeast-1).</span></div>
+    <div class="note"><b>읽는 법</b><span>600은 r@5 1.000으로 가장 안정적입니다. 1000은 r@1이 0.975로 높지만 r@5가 0.975으로 내려가, 한 문항에서 정답 문서가 Top5 밖으로 밀려납니다.</span></div>
+  </div>
+  <p class="foot">출처: evidence/kb_stats.json (ListIndexDocuments + ListChunks) · eval/results/c*_rerank_top5.json</p>
+</div></body></html>

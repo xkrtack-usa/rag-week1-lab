@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+app/config.json
+corpus/
+corpus_en/text/
+corpus_en/*.docx
+corpus_en/*.pdf
+corpus_en/*.md
+custom/

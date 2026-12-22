@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>EXPERIMENT · 검색 품질 비교</div>
+  <h1>설정별 <span>recall@1</span> (질문 40개)</h1>
+  <p class="lead">막대 = 전체 recall@1, 아래 가는 막대 = MRR. 기준 설정(청크 600 · 리랭크 Top5)과 비교해 어떤 선택이 실제로 점수를 올리는지 확인했습니다.</p>
+  <div class="chart">
+    <div class="row">
+      <div class="label">청크 600 (기준)<small>관리형 KB · 리랭크 Top5</small></div>
+      <div class="track"><div class="fill green" style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.933 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill green" style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">청크 300<small>관리형 KB · 리랭크 Top5</small></div>
+      <div class="track"><div class="fill " style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.967 · 영어 r@1 0.900 · r@5 1.000 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">청크 1000<small>관리형 KB · 리랭크 Top5</small></div>
+      <div class="track"><div class="fill " style="width:97.5%"></div></div>
+      <div class="val">0.975</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.967 · 영어 r@1 1.000 · r@5 0.975 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">리랭크 Top20<small>관리형 KB · 후보 20개 반환</small></div>
+      <div class="track"><div class="fill " style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.933 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">리랭크 OFF<small>관리형 KB · 검색만 Top20</small></div>
+      <div class="track"><div class="fill " style="width:82.5%"></div></div>
+      <div class="val">0.825</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.800 · 영어 r@1 0.900 · r@5 0.925 · MRR 0.886</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:88.6%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.886</div>
+    </div>
+    <div class="row">
+      <div class="label">후보 Top5<small>Dense 5 + Sparse 5</small></div>
+      <div class="track"><div class="fill " style="width:90.0%"></div></div>
+      <div class="val">0.900</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.867 · 영어 r@1 1.000 · r@5 0.950 · MRR 0.921</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:92.1%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.921</div>
+    </div>
+    <div class="row">
+      <div class="label">후보 Top50<small>Dense 50 + Sparse 50</small></div>
+      <div class="track"><div class="fill " style="width:97.5%"></div></div>
+      <div class="val">0.975</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.967 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.983</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:98.3%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.983</div>
+    </div>
+    <div class="row">
+      <div class="label">후보 Top100<small>Dense 100 + Sparse 100</small></div>
+      <div class="track"><div class="fill " style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.933 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.971</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.1%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.971</div>
+    </div>
+    <div class="row">
+      <div class="label">임계값 0.05<small>RerankMinScore</small></div>
+      <div class="track"><div class="fill " style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.933 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">임계값 0.10<small>RerankMinScore</small></div>
+      <div class="track"><div class="fill " style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.933 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">임계값 0.15<small>RerankMinScore</small></div>
+      <div class="track"><div class="fill " style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.933 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">벡터 검색만<small>Dense 20 · Sparse 0</small></div>
+      <div class="track"><div class="fill " style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.933 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">키워드 검색만<small>Dense 0 · Sparse 20</small></div>
+      <div class="track"><div class="fill " style="width:70.0%"></div></div>
+      <div class="val">0.700</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.600 · 영어 r@1 1.000 · r@5 0.725 · MRR 0.705</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:70.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.705</div>
+    </div>
+    <div class="row">
+      <div class="label">질문 재작성 ON<small>EnableRewrite</small></div>
+      <div class="track"><div class="fill " style="width:95.0%"></div></div>
+      <div class="val">0.950</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.933 · 영어 r@1 1.000 · r@5 1.000 · MRR 0.975</div>
+      <div class="track" style="height:8px"><div class="fill " style="width:97.5%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.975</div>
+    </div>
+    <div class="row">
+      <div class="label">자체 파이프라인<small>v4 임베딩 + qwen3-rerank</small></div>
+      <div class="track"><div class="fill alt" style="width:77.5%"></div></div>
+      <div class="val">0.775</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.700 · 영어 r@1 1.000 · r@5 0.975 · MRR 0.847</div>
+      <div class="track" style="height:8px"><div class="fill alt" style="width:84.7%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.847</div>
+    </div>
+    <div class="row">
+      <div class="label">자체 · 리랭크 OFF<small>v4 임베딩 코사인 Top20</small></div>
+      <div class="track"><div class="fill alt" style="width:80.0%"></div></div>
+      <div class="val">0.800</div>
+    </div>
+    <div class="row" style="margin-top:-6px">
+      <div class="label" style="font-weight:500;color:var(--ink3);font-size:12px">한국어 r@1 0.800 · 영어 r@1 0.800 · r@5 0.975 · MRR 0.856</div>
+      <div class="track" style="height:8px"><div class="fill alt" style="width:85.6%;opacity:.45"></div></div>
+      <div class="val" style="font-size:12px;color:var(--ink3)">0.856</div>
+    </div>
+    <div class="legend"><span><i style="background:linear-gradient(90deg,#0E9F6E,#34D399)"></i>기준 설정</span><span><i style="background:linear-gradient(90deg,#4F63F5,#6951FF)"></i>관리형 KB 변형</span><span><i style="background:linear-gradient(90deg,#FF6A00,#FFA13C)"></i>자체 파이프라인</span></div>
+  </div>
+  <p class="foot">출처: eval/results/*.json · 질문 40개(한국어 30, 영어 10) · 문서 단위 recall</p>
+</div></body></html>

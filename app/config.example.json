@@ -1,0 +1,15 @@
+{
+  "base_url": "https://<workspace-id>.ap-southeast-1.maas.aliyuncs.com",
+  "model": "qwen-plus",
+  "kb_name": "rag-week1-en-c600",
+  "index_id": "<index-id>",
+  "workspace_id": "<workspace-id>",
+  "dense_topk": 20,
+  "sparse_topk": 20,
+  "rerank": true,
+  "rerank_topn": 5,
+  "rerank_min_score": 0.01,
+  "rewrite": false,
+  "aliyun_profile": "default",
+  "region": "ap-southeast-1"
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>ARCHITECTURE · 자체 벡터 파이프라인</div>
+  <h1>관리형 KB vs <span>자체 파이프라인</span> A/B</h1>
+  <p class="lead">같은 코퍼스·같은 질문 40개로 두 경로를 비교했습니다. 자체 파이프라인은 임베딩·리랭크 모델을 직접 고를 수 있어, 국제 사이트에서 고정된 v2 임베딩 제약을 우회합니다.</p>
+
+  <div class="flow">
+    <div class="step"><div class="bar"></div><div class="num">A</div>
+      <h3>관리형 KB (rag-week1-en-c600)</h3>
+      <p>청킹·임베딩·저장·검색을 Model Studio가 관리. text-embedding-v2 + gte-rerank-hybrid 고정.</p>
+      <span class="tag">4,082 chunks</span>
+    </div>
+    <div class="arrow">vs</div>
+    <div class="step"><div class="bar"></div><div class="num">B</div>
+      <h3>자체 파이프라인 (custom c600)</h3>
+      <p>문단 단위 직접 청킹(600/100) → text-embedding-v4(1024차원) → NumPy 코사인 Top-20 → qwen3-rerank Top-5.</p>
+      <span class="tag">5,909 chunks</span>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="note"><b>관리형 장점</b><span>파싱(표·이미지)·증분 인덱싱·하이브리드 검색·모니터링이 기본 제공. 운영 부담이 가장 낮습니다.</span></div>
+    <div class="note"><b>자체 파이프라인의 선택권</b><span>임베딩 v4·리랭크 qwen3-rerank를 직접 고를 수 있어, 국제 사이트에서 고정된 v2 임베딩 제약을 우회합니다.</span></div>
+    <div class="note"><b>같은 질문 셋 결과</b><span>관리형 r@1 0.950 · MRR 0.975, 자체 r@1 0.775 · MRR 0.847. 자체 파이프라인은 밀집 벡터만 쓰기 때문에 한국어→영어 교차 검색에서 관리형 하이브리드보다 뒤처집니다.</span></div>
+    <div class="note"><b>주의할 점</b><span>자체 파이프라인은 파싱·저장·증분 업데이트를 직접 구현해야 하고, 벡터는 로컬 NumPy 파일에 의존합니다.</span></div>
+  </div>
+  <p class="foot">출처: eval/results/c600_rerank_top5.json vs eval/results/custom_c600_rerank.json (질문 40개, doc-level recall)</p>
+</div></body></html>

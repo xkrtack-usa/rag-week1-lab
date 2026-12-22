@@ -1,0 +1,275 @@
+{
+  "kb01-rag-optimization": {
+    "file": "kb01-rag-optimization.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 18404,
+    "title": "Knowledge (formerly RAG) performance optimization",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag-optimization"
+  },
+  "kb03-auto-tag": {
+    "file": "kb03-auto-tag.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 22895,
+    "title": "Automatic Document Tagging Using Large Language Models",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag/auto-tag"
+  },
+  "kb04-wiki-best-practice": {
+    "file": "kb04-wiki-best-practice.md",
+    "status": "PARSE_SUCCESS",
+    "bytes": 25567,
+    "title": "Wiki Best Practice: From Documents to Reusable Knowledge",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag/wiki-best-practice"
+  },
+  "kb02-multi-turn-chat": {
+    "file": "kb02-multi-turn-chat.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 357601,
+    "title": "Multi-turn Conversations: Correctly Passing Tool Call History",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag/multi-turn-chat"
+  },
+  "kb05-knowledge-as-memory": {
+    "file": "kb05-knowledge-as-memory.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 24150,
+    "title": "Integrating AgentScope with Alibaba Cloud Bailian Knowledge Studio",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag/knowledge-as-memory"
+  },
+  "kb08-rag-wiki": {
+    "file": "kb08-rag-wiki.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 16006,
+    "title": "Wiki and Ontology Knowledge Graph",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag-wiki"
+  },
+  "kb07-data-sync-guide": {
+    "file": "kb07-data-sync-guide.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 15060,
+    "title": "Scheduled data synchronization guide for knowledge bases",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/data-sync-guide"
+  },
+  "kb06-dataset-connection": {
+    "file": "kb06-dataset-connection.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 486511,
+    "title": "Dataset",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/data-connection"
+  },
+  "kb09-service-channels": {
+    "file": "kb09-service-channels.md",
+    "status": "PARSE_SUCCESS",
+    "bytes": 17545,
+    "title": "Service Channels",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag/channels"
+  },
+  "kb11-rag-api-overview": {
+    "file": "kb11-rag-api-overview.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 16736,
+    "title": "Knowledge (formerly RAG) API Overview",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag-api-overview"
+  },
+  "kb10-knowledge-base-billing": {
+    "file": "kb10-knowledge-base-billing.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 414740,
+    "title": "Knowledge base billing",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/billing-for-knowledge-base"
+  },
+  "kb12-create-index-api": {
+    "file": "kb12-create-index-api.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 24688,
+    "title": "Create Knowledge Base and Import",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rag-api-create-index"
+  },
+  "kb14-knowledge-chat-api": {
+    "file": "kb14-knowledge-chat-api.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 22744,
+    "title": "Knowledge Chat",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/knowledgechat"
+  },
+  "kb13-knowledge-search-api": {
+    "file": "kb13-knowledge-search-api.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 513884,
+    "title": "Knowledge Search",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/knowledgesearch"
+  },
+  "kb18-llamaindex-rag": {
+    "file": "kb18-llamaindex-rag.md",
+    "status": "PARSE_SUCCESS",
+    "bytes": 11439,
+    "title": "Build a RAG application using the LlamaIndex API",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/llamaindex"
+  },
+  "kb15-search-filters": {
+    "file": "kb15-search-filters.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 32148,
+    "title": "Knowledge base SearchFilters",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/how-to-use-search-filters"
+  },
+  "kb16-local-retrieval-rag": {
+    "file": "kb16-local-retrieval-rag.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 17474,
+    "title": "Build a RAG application based on a local knowledge base",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/build-rag-application-based-on-local-retrieval"
+  },
+  "kb17-cli-knowledge": {
+    "file": "kb17-cli-knowledge.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 882993,
+    "title": "Knowledge (formerly RAG)",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/cli/rag"
+  },
+  "md01-embedding": {
+    "file": "md01-embedding.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 334150,
+    "title": "Embedding",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/embedding"
+  },
+  "md02-rerank": {
+    "file": "md02-rerank.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 15274,
+    "title": "Rerank",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rerank"
+  },
+  "kb19-spring-ai-knowledge-base": {
+    "file": "kb19-spring-ai-knowledge-base.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 17712,
+    "title": "Retrieve an Alibaba Cloud Model Studio knowledge base using Spring AI Alibaba",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/spring-ai-alibaba-integrate-knowledge-base"
+  },
+  "md06-text-generation": {
+    "file": "md06-text-generation.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 19062,
+    "title": "Overview",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/text-generation"
+  },
+  "md04-error-code": {
+    "file": "md04-error-code.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 81340,
+    "title": "Error codes",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/error-code"
+  },
+  "md08-context-cache": {
+    "file": "md08-context-cache.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 35338,
+    "title": "Context Cache",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/context-cache"
+  },
+  "md07-streaming": {
+    "file": "md07-streaming.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 16219,
+    "title": "Streaming output",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/stream"
+  },
+  "md03-rate-limit": {
+    "file": "md03-rate-limit.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 1099340,
+    "title": "Rate limiting",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/rate-limit"
+  },
+  "md10-structured-output": {
+    "file": "md10-structured-output.md",
+    "status": "PARSE_SUCCESS",
+    "bytes": 82772,
+    "title": "Structured output",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/qwen-structured-output"
+  },
+  "md09-deep-thinking": {
+    "file": "md09-deep-thinking.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 230383,
+    "title": "Deep thinking",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/deep-thinking"
+  },
+  "md11-openai-compatible-chat": {
+    "file": "md11-openai-compatible-chat.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 11854,
+    "title": "OpenAI compatible - Chat",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/qwen-api-via-openai-chat-completions"
+  },
+  "md13-function-calling": {
+    "file": "md13-function-calling.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 27338,
+    "title": "Function Calling",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/qwen-function-calling"
+  },
+  "ag01-agent-application": {
+    "file": "ag01-agent-application.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 23396,
+    "title": "Agent Application (Agent 2.0)",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/new-single-agent-application"
+  },
+  "md12-vision": {
+    "file": "md12-vision.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 56985,
+    "title": "Image and video understanding",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/vision"
+  },
+  "ag02-file-qa": {
+    "file": "ag02-file-qa.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 208293,
+    "title": "File Q&A",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/file-q-a"
+  },
+  "ag03-workflow-invoke": {
+    "file": "ag03-workflow-invoke.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 18874,
+    "title": "Invoke a workflow application",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/invoke-workflow-application"
+  },
+  "ag04-mcp-faq": {
+    "file": "ag04-mcp-faq.md",
+    "status": "PARSE_SUCCESS",
+    "bytes": 21330,
+    "title": "MCP FAQ",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/mcp-faq"
+  },
+  "ag05-managed-agents-quickstart": {
+    "file": "ag05-managed-agents-quickstart.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 20781,
+    "title": "Quick Start",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/managed-agents-quick-start"
+  },
+  "ag06-cli-finetune": {
+    "file": "ag06-cli-finetune.docx",
+    "status": "PARSE_SUCCESS",
+    "bytes": 36347,
+    "title": "Fine-tuning",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/cli/finetune"
+  },
+  "ag07-agent-eval-grader": {
+    "file": "ag07-agent-eval-grader.pdf",
+    "status": "PARSE_SUCCESS",
+    "bytes": 251186,
+    "title": "Graders",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/agenteval-grader"
+  },
+  "md05-model-pricing": {
+    "file": "md05-model-pricing.md",
+    "status": "PARSE_SUCCESS",
+    "bytes": 196119,
+    "title": "Model inference pricing",
+    "source_url": "https://docs.bailian.console.aliyun.com/en/model-studio/model-pricing"
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "rag-week1-en-c600": {
+    "index_id": "kb-c600",
+    "chunk_size": 600,
+    "overlap": 100,
+    "documents": 39,
+    "total_chunks": 4082,
+    "avg_chunks_per_doc": 104.7,
+    "per_doc": [
+      {
+        "name": "md10-structured-output",
+        "type": "md",
+        "size": 82772,
+        "chunks": 152
+      },
+      {
+        "name": "kb19-spring-ai-knowledge-base",
+        "type": "docx",
+        "size": 17712,
+        "chunks": 27
+      },
+      {
+        "name": "kb10-knowledge-base-billing",
+        "type": "pdf",
+        "size": 414740,
+        "chunks": 155
+      },
+      {
+        "name": "kb13-knowledge-search-api",
+        "type": "pdf",
+        "size": 513884,
+        "chunks": 364
+      },
+      {
+        "name": "md01-embedding",
+        "type": "pdf",
+        "size": 334150,
+        "chunks": 101
+      },
+      {
+        "name": "md05-model-pricing",
+        "type": "md",
+        "size": 196119,
+        "chunks": 315
+      },
+      {
+        "name": "md12-vision",
+        "type": "docx",
+        "size": 56985,
+        "chunks": 264
+      },
+      {
+        "name": "kb16-local-retrieval-rag",
+        "type": "docx",
+        "size": 17474,
+        "chunks": 25
+      },
+      {
+        "name": "md08-context-cache",
+        "type": "docx",
+        "size": 35338,
+        "chunks": 126
+      },
+      {
+        "name": "kb02-multi-turn-chat",
+        "type": "pdf",
+        "size": 357601,
+        "chunks": 37
+      },
+      {
+        "name": "md02-rerank",
+        "type": "docx",
+        "size": 15274,
+        "chunks": 20
+      },
+      {
+        "name": "md11-openai-compatible-chat",
+        "type": "docx",
+        "size": 11854,
+        "chunks": 5
+      },
+      {
+        "name": "kb08-rag-wiki",
+        "type": "docx",
+        "size": 16006,
+        "chunks": 17
+      },
+      {
+        "name": "ag03-workflow-invoke",
+        "type": "docx",
+        "size": 18874,
+        "chunks": 33
+      },
+      {
+        "name": "kb06-dataset-connection",
+        "type": "pdf",
+        "size": 486511,
+        "chunks": 291
+      },
+      {
+        "name": "ag05-managed-agents-quickstart",
+        "type": "docx",
+        "size": 20781,
+        "chunks": 39
+      },
+      {
+        "name": "kb09-service-channels",
+        "type": "md",
+        "size": 17545,
+        "chunks": 26
+      },
+      {
+        "name": "kb17-cli-knowledge",
+        "type": "pdf",
+        "size": 882993,
+        "chunks": 235
+      },
+      {
+        "name": "md04-error-code",
+        "type": "docx",
+        "size": 81340,
+        "chunks": 270
+      },
+      {
+        "name": "kb05-knowledge-as-memory",
+        "type": "docx",
+        "size": 24150,
+        "chunks": 37
+      },
+      {
+        "name": "kb04-wiki-best-practice",
+        "type": "md",
+        "size": 25567,
+        "chunks": 37
+      },
+      {
+        "name": "kb03-auto-tag",
+        "type": "docx",
+        "size": 22895,
+        "chunks": 50
+      },
+      {
+        "name": "md07-streaming",
+        "type": "docx",
+        "size": 16219,
+        "chunks": 22
+      },
+      {
+        "name": "kb12-create-index-api",
+        "type": "docx",
+        "size": 24688,
+        "chunks": 54
+      },
+      {
+        "name": "md09-deep-thinking",
+        "type": "pdf",
+        "size": 230383,
+        "chunks": 52
+      },
+      {
+        "name": "md06-text-generation",
+        "type": "docx",
+        "size": 19062,
+        "chunks": 28
+      },
+      {
+        "name": "ag04-mcp-faq",
+        "type": "md",
+        "size": 21330,
+        "chunks": 47
+      },
+      {
+        "name": "ag07-agent-eval-grader",
+        "type": "pdf",
+        "size": 251186,
+        "chunks": 192
+      },
+      {
+        "name": "ag02-file-qa",
+        "type": "pdf",
+        "size": 208293,
+        "chunks": 67
+      },
+      {
+        "name": "kb15-search-filters",
+        "type": "docx",
+        "size": 32148,
+        "chunks": 178
+      },
+      {
+        "name": "kb11-rag-api-overview",
+        "type": "docx",
+        "size": 16736,
+        "chunks": 21
+      },
+      {
+        "name": "kb01-rag-optimization",
+        "type": "docx",
+        "size": 18404,
+        "chunks": 29
+      },
+      {
+        "name": "ag06-cli-finetune",
+        "type": "docx",
+        "size": 36347,
+        "chunks": 119
+      },
+      {
+        "name": "kb07-data-sync-guide",
+        "type": "docx",
+        "size": 15060,
+        "chunks": 18
+      },
+      {
+        "name": "md03-rate-limit",
+        "type": "pdf",
+        "size": 1099340,
+        "chunks": 443
+      },
+      {
+        "name": "kb18-llamaindex-rag",
+        "type": "md",
+        "size": 11439,
+        "chunks": 21
+      },
+      {
+        "name": "kb14-knowledge-chat-api",
+        "type": "docx",
+        "size": 22744,
+        "chunks": 43
+      },
+      {
+        "name": "md13-function-calling",
+        "type": "docx",
+        "size": 27338,
+        "chunks": 69
+      },
+      {
+        "name": "ag01-agent-application",
+        "type": "docx",
+        "size": 23396,
+        "chunks": 53
+      }
+    ]
+  },
+  "rag-week1-en-c300": {
+    "index_id": "kb-c300",
+    "chunk_size": 300,
+    "overlap": 50,
+    "documents": 39,
+    "total_chunks": 8197,
+    "avg_chunks_per_doc": 210.2,
+    "per_doc": [
+      {
+        "name": "md10-structured-output",
+        "type": "md",
+        "size": 82772,
+        "chunks": 304
+      },
+      {
+        "name": "kb19-spring-ai-knowledge-base",
+        "type": "docx",
+        "size": 17712,
+        "chunks": 54
+      },
+      {
+        "name": "kb10-knowledge-base-billing",
+        "type": "pdf",
+        "size": 414740,
+        "chunks": 309
+      },
+      {
+        "name": "kb13-knowledge-search-api",
+        "type": "pdf",
+        "size": 513884,
+        "chunks": 713
+      },
+      {
+        "name": "md01-embedding",
+        "type": "pdf",
+        "size": 334150,
+        "chunks": 203
+      },
+      {
+        "name": "md05-model-pricing",
+        "type": "md",
+        "size": 196119,
+        "chunks": 623
+      },
+      {
+        "name": "md12-vision",
+        "type": "docx",
+        "size": 56985,
+        "chunks": 551
+      },
+      {
+        "name": "kb16-local-retrieval-rag",
+        "type": "docx",
+        "size": 17474,
+        "chunks": 52
+      },
+      {
+        "name": "md08-context-cache",
+        "type": "docx",
+        "size": 35338,
+        "chunks": 252
+      },
+      {
+        "name": "kb02-multi-turn-chat",
+        "type": "pdf",
+        "size": 357601,
+        "chunks": 75
+      },
+      {
+        "name": "md02-rerank",
+        "type": "docx",
+        "size": 15274,
+        "chunks": 38
+      },
+      {
+        "name": "md11-openai-compatible-chat",
+        "type": "docx",
+        "size": 11854,
+        "chunks": 9
+      },
+      {
+        "name": "kb08-rag-wiki",
+        "type": "docx",
+        "size": 16006,
+        "chunks": 32
+      },
+      {
+        "name": "ag03-workflow-invoke",
+        "type": "docx",
+        "size": 18874,
+        "chunks": 65
+      },
+      {
+        "name": "kb06-dataset-connection",
+        "type": "pdf",
+        "size": 486511,
+        "chunks": 582
+      },
+      {
+        "name": "ag05-managed-agents-quickstart",
+        "type": "docx",
+        "size": 20781,
+        "chunks": 78
+      },
+      {
+        "name": "kb09-service-channels",
+        "type": "md",
+        "size": 17545,
+        "chunks": 50
+      },
+      {
+        "name": "kb17-cli-knowledge",
+        "type": "pdf",
+        "size": 882993,
+        "chunks": 503
+      },
+      {
+        "name": "md04-error-code",
+        "type": "docx",
+        "size": 81340,
+        "chunks": 542
+      },
+      {
+        "name": "kb05-knowledge-as-memory",
+        "type": "docx",
+        "size": 24150,
+        "chunks": 77
+      },
+      {
+        "name": "kb04-wiki-best-practice",
+        "type": "md",
+        "size": 25567,
+        "chunks": 74
+      },
+      {
+        "name": "kb03-auto-tag",
+        "type": "docx",
+        "size": 22895,
+        "chunks": 101
+      },
+      {
+        "name": "md07-streaming",
+        "type": "docx",
+        "size": 16219,
+        "chunks": 41
+      },
+      {
+        "name": "kb12-create-index-api",
+        "type": "docx",
+        "size": 24688,
+        "chunks": 109
+      },
+      {
+        "name": "md09-deep-thinking",
+        "type": "pdf",
+        "size": 230383,
+        "chunks": 105
+      },
+      {
+        "name": "md06-text-generation",
+        "type": "docx",
+        "size": 19062,
+        "chunks": 53
+      },
+      {
+        "name": "ag04-mcp-faq",
+        "type": "md",
+        "size": 21330,
+        "chunks": 91
+      },
+      {
+        "name": "ag07-agent-eval-grader",
+        "type": "pdf",
+        "size": 251186,
+        "chunks": 367
+      },
+      {
+        "name": "ag02-file-qa",
+        "type": "pdf",
+        "size": 208293,
+        "chunks": 131
+      },
+      {
+        "name": "kb15-search-filters",
+        "type": "docx",
+        "size": 32148,
+        "chunks": 370
+      },
+      {
+        "name": "kb11-rag-api-overview",
+        "type": "docx",
+        "size": 16736,
+        "chunks": 37
+      },
+      {
+        "name": "kb01-rag-optimization",
+        "type": "docx",
+        "size": 18404,
+        "chunks": 60
+      },
+      {
+        "name": "ag06-cli-finetune",
+        "type": "docx",
+        "size": 36347,
+        "chunks": 240
+      },
+      {
+        "name": "kb07-data-sync-guide",
+        "type": "docx",
+        "size": 15060,
+        "chunks": 36
+      },
+      {
+        "name": "md03-rate-limit",
+        "type": "pdf",
+        "size": 1099340,
+        "chunks": 882
+      },
+      {
+        "name": "kb18-llamaindex-rag",
+        "type": "md",
+        "size": 11439,
+        "chunks": 45
+      },
+      {
+        "name": "kb14-knowledge-chat-api",
+        "type": "docx",
+        "size": 22744,
+        "chunks": 93
+      },
+      {
+        "name": "md13-function-calling",
+        "type": "docx",
+        "size": 27338,
+        "chunks": 139
+      },
+      {
+        "name": "ag01-agent-application",
+        "type": "docx",
+        "size": 23396,
+        "chunks": 111
+      }
+    ]
+  },
+  "rag-week1-en-c1000": {
+    "index_id": "kb-c1000",
+    "chunk_size": 1000,
+    "overlap": 150,
+    "documents": 39,
+    "total_chunks": 2455,
+    "avg_chunks_per_doc": 62.9,
+    "per_doc": [
+      {
+        "name": "md10-structured-output",
+        "type": "md",
+        "size": 82772,
+        "chunks": 91
+      },
+      {
+        "name": "kb19-spring-ai-knowledge-base",
+        "type": "docx",
+        "size": 17712,
+        "chunks": 18
+      },
+      {
+        "name": "kb10-knowledge-base-billing",
+        "type": "pdf",
+        "size": 414740,
+        "chunks": 88
+      },
+      {
+        "name": "kb13-knowledge-search-api",
+        "type": "pdf",
+        "size": 513884,
+        "chunks": 225
+      },
+      {
+        "name": "md01-embedding",
+        "type": "pdf",
+        "size": 334150,
+        "chunks": 62
+      },
+      {
+        "name": "md05-model-pricing",
+        "type": "md",
+        "size": 196119,
+        "chunks": 185
+      },
+      {
+        "name": "md12-vision",
+        "type": "docx",
+        "size": 56985,
+        "chunks": 162
+      },
+      {
+        "name": "kb16-local-retrieval-rag",
+        "type": "docx",
+        "size": 17474,
+        "chunks": 14
+      },
+      {
+        "name": "md08-context-cache",
+        "type": "docx",
+        "size": 35338,
+        "chunks": 74
+      },
+      {
+        "name": "kb02-multi-turn-chat",
+        "type": "pdf",
+        "size": 357601,
+        "chunks": 24
+      },
+      {
+        "name": "md02-rerank",
+        "type": "docx",
+        "size": 15274,
+        "chunks": 12
+      },
+      {
+        "name": "md11-openai-compatible-chat",
+        "type": "docx",
+        "size": 11854,
+        "chunks": 3
+      },
+      {
+        "name": "kb08-rag-wiki",
+        "type": "docx",
+        "size": 16006,
+        "chunks": 11
+      },
+      {
+        "name": "ag03-workflow-invoke",
+        "type": "docx",
+        "size": 18874,
+        "chunks": 19
+      },
+      {
+        "name": "kb06-dataset-connection",
+        "type": "pdf",
+        "size": 486511,
+        "chunks": 172
+      },
+      {
+        "name": "ag05-managed-agents-quickstart",
+        "type": "docx",
+        "size": 20781,
+        "chunks": 23
+      },
+      {
+        "name": "kb09-service-channels",
+        "type": "md",
+        "size": 17545,
+        "chunks": 16
+      },
+      {
+        "name": "kb17-cli-knowledge",
+        "type": "pdf",
+        "size": 882993,
+        "chunks": 140
+      },
+      {
+        "name": "md04-error-code",
+        "type": "docx",
+        "size": 81340,
+        "chunks": 160
+      },
+      {
+        "name": "kb05-knowledge-as-memory",
+        "type": "docx",
+        "size": 24150,
+        "chunks": 26
+      },
+      {
+        "name": "kb04-wiki-best-practice",
+        "type": "md",
+        "size": 25567,
+        "chunks": 23
+      },
+      {
+        "name": "kb03-auto-tag",
+        "type": "docx",
+        "size": 22895,
+        "chunks": 32
+      },
+      {
+        "name": "md07-streaming",
+        "type": "docx",
+        "size": 16219,
+        "chunks": 14
+      },
+      {
+        "name": "kb12-create-index-api",
+        "type": "docx",
+        "size": 24688,
+        "chunks": 33
+      },
+      {
+        "name": "md09-deep-thinking",
+        "type": "pdf",
+        "size": 230383,
+        "chunks": 33
+      },
+      {
+        "name": "md06-text-generation",
+        "type": "docx",
+        "size": 19062,
+        "chunks": 16
+      },
+      {
+        "name": "ag04-mcp-faq",
+        "type": "md",
+        "size": 21330,
+        "chunks": 27
+      },
+      {
+        "name": "ag07-agent-eval-grader",
+        "type": "pdf",
+        "size": 251186,
+        "chunks": 110
+      },
+      {
+        "name": "ag02-file-qa",
+        "type": "pdf",
+        "size": 208293,
+        "chunks": 41
+      },
+      {
+        "name": "kb15-search-filters",
+        "type": "docx",
+        "size": 32148,
+        "chunks": 104
+      },
+      {
+        "name": "kb11-rag-api-overview",
+        "type": "docx",
+        "size": 16736,
+        "chunks": 12
+      },
+      {
+        "name": "kb01-rag-optimization",
+        "type": "docx",
+        "size": 18404,
+        "chunks": 18
+      },
+      {
+        "name": "ag06-cli-finetune",
+        "type": "docx",
+        "size": 36347,
+        "chunks": 75
+      },
+      {
+        "name": "kb07-data-sync-guide",
+        "type": "docx",
+        "size": 15060,
+        "chunks": 12
+      },
+      {
+        "name": "md03-rate-limit",
+        "type": "pdf",
+        "size": 1099340,
+        "chunks": 262
+      },
+      {
+        "name": "kb18-llamaindex-rag",
+        "type": "md",
+        "size": 11439,
+        "chunks": 14
+      },
+      {
+        "name": "kb14-knowledge-chat-api",
+        "type": "docx",
+        "size": 22744,
+        "chunks": 27
+      },
+      {
+        "name": "md13-function-calling",
+        "type": "docx",
+        "size": 27338,
+        "chunks": 44
+      },
+      {
+        "name": "ag01-agent-application",
+        "type": "docx",
+        "size": 23396,
+        "chunks": 33
+      }
+    ]
+  }
+}

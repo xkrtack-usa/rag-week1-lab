@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head><body><div class="wrap">
+  <div class="eyebrow"><i></i>RETRIEVE · 검색 품질 측정</div>
+  <h1>질문 40개로 <span>recall@k</span> 재기</h1>
+  <p class="lead">같은 질문 세트로 설정만 바꿔 가며 측정했습니다. 기준 설정은 전체 recall@1 0.950(한국어 0.933 · 영어 1.000), 틀린 문항은 2개입니다.</p>
+
+  <div class="term">
+    <div class="top"><i></i><i></i><i></i><span>zsh — rag-week1</span></div>
+<pre><span class="d"># 기준 설정: 청크 600 · 하이브리드 Top20 · 리랭크 Top5</span>
+$ python3 eval_run.py --kb rag-week1-en-c600 --tag c600_rerank_top5
+[ko01] rank=2 top1=kb15-search-filters score=0.18012812733650208 n=5
+[ko02] rank=1 top1=kb01-rag-optimization score=0.15441842377185822 n=5
+[ko03] rank=1 top1=kb02-multi-turn-chat score=0.16164036095142365 n=5
+[ko04] rank=1 top1=kb03-auto-tag score=0.32213854789733887 n=5
+[ko05] rank=1 top1=kb04-wiki-best-practice score=0.18644650280475616 n=5
+[ko06] rank=1 top1=kb05-knowledge-as-memory score=0.3504907190799713 n=5
+...
+[en01] rank=1 top1=kb01-rag-optimization score=0.39949068427085876 n=5
+[en02] rank=1 top1=kb10-knowledge-base-billing score=0.2386162132024765 n=5
+
+  &quot;all&quot;: {
+    &quot;n&quot;: 40,
+    &quot;recall@1&quot;: 0.95,
+    &quot;recall@5&quot;: 1.0,
+    &quot;mrr&quot;: 0.975
+  &quot;en&quot;: {
+    &quot;n&quot;: 10,
+    &quot;recall@1&quot;: 1.0,
+    &quot;recall@5&quot;: 1.0,
+    &quot;mrr&quot;: 1.0
+  &quot;ko&quot;: {
+    &quot;n&quot;: 30,
+    &quot;recall@1&quot;: 0.933,
+    &quot;recall@5&quot;: 1.0,</pre>
+  </div>
+
+  <div class="band">
+    <div class="note"><b>측정 방식</b><span>Retrieve 응답의 doc_name으로 정답 문서 순위를 찾습니다. 문서 단위 recall@1/3/5와 MRR을 전체·한국어·영어로 나눠 계산합니다.</span></div>
+    <div class="note"><b>교차언어</b><span>코퍼스는 영어, 질문은 한국어 30개와 영어 10개입니다. 한국어 질문이 영어를 찾아야 하므로 난이도가 더 높습니다.</span></div>
+    <div class="note"><b>재현</b><span>eval_run.py는 질문·설정·응답 순위를 eval/results/*.json에 그대로 저장합니다.</span></div>
+  </div>
+  <p class="foot">출처: evidence/logs/eval_c600_rerank_top5.log · eval/results/c600_rerank_top5.json</p>
+</div></body></html>

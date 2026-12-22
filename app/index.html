@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Studio RAG 데모 — 공식 문서 QA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14163A; --ink2:#474C6B; --ink3:#6A6F8E;
+  --bg:#FFFFFF; --soft:#F4F5FF; --line:#E2E5F4; --overlay:#FAFAFF;
+  --navy:#0A0E5C; --blue:#121DE7; --qblue:#4F63F5; --violet:#6951FF; --pink:#D863FF; --orange:#FF6A00;
+  --ok:#0E9F6E; --ok-ink:#0B7A55; --warn:#B45309; --danger:#E5484D; --danger-ink:#C6373C; --info:#2563EB;
+  --ok-bg:#ECFDF5; --warn-bg:#FFF6E8; --danger-bg:#FEECEC; --info-bg:#EEF4FF;
+  --grad:linear-gradient(90deg,#4F63F5 0%,#7C6BFF 42%,#C77DF0 70%,#FF8A5C 88%,#FFA13C 100%);
+  --rail:rgba(105,81,255,.45); --rail-bg:#F1F2FC; --code-bg:#0A0E5C; --code-ink:#E6E8FF;
+  --kr:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --en:'Montserrat','Pretendard Variable',sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:20px; --navh:64px; --maxw:1180px; --page:#6951FF; --page-ink:#5A43E8; --page-wash:#F3F1FF;
+}
+*{box-sizing:border-box}
+html{background:#FDFDFF}
+body{margin:0;font-family:var(--kr);color:var(--ink);font-size:16px;line-height:1.65;word-break:keep-all;background:transparent}
+.card .sub,.msg,.doc .txt,.chip,.doc .name{overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;
+  background:radial-gradient(40% 40% at 12% 10%,#EEF0FF 0%,transparent 60%),radial-gradient(35% 35% at 88% 8%,#FDF0FF 0%,transparent 60%),radial-gradient(45% 45% at 50% 100%,#FFF4EC 0%,transparent 60%)}
+header.top{position:sticky;top:0;z-index:20;height:var(--navh);display:flex;align-items:center;gap:16px;
+  padding:0 max(24px,calc((100% - var(--maxw))/2));background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--en);font-weight:800;letter-spacing:-.01em;font-size:18px}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{font-size:12.5px;font-weight:700;color:var(--page-ink);background:var(--page-wash);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.spacer{flex:1}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+main{max-width:var(--maxw);margin:0 auto;padding:28px max(24px,calc((100% - var(--maxw))/2)) 64px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(20,22,58,.04)}
+.card>.bar{height:4px;border-radius:var(--r) var(--r) 0 0;background:var(--grad)}
+.card h2{margin:0;padding:18px 20px 6px;font-size:17px;font-weight:800}
+.card .sub{padding:0 20px 14px;color:var(--ink3);font-size:13.5px}
+.chat{display:flex;flex-direction:column;height:560px}
+.log{flex:1;overflow:auto;padding:6px 20px 16px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;font-size:15px;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:var(--ink);color:#fff}
+.msg.bot{align-self:flex-start;background:var(--soft);border:1px solid var(--line)}
+.msg.bot .stage{font-size:11.5px;font-weight:700;color:var(--page-ink);letter-spacing:.02em;margin-bottom:4px;font-family:var(--en)}
+.msg code{font-family:var(--mono);font-size:13px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.msg.err{background:var(--danger-bg);border:1px solid #F6C9CA;color:var(--danger-ink)}
+.composer{display:flex;gap:10px;padding:14px 20px 18px;border-top:1px solid var(--line)}
+.composer input{flex:1;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--overlay);color:var(--ink)}
+.composer button{font:inherit;font-weight:700;font-size:14px;color:#fff;border:0;border-radius:14px;padding:0 20px;background:var(--grad);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 16px}
+.chip{font-size:12.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip:hover{border-color:var(--page);color:var(--page-ink)}
+.src{padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px;max-height:520px;overflow:auto}
+.doc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--overlay)}
+.doc .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.doc .name{font-size:13px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc .score{margin-left:auto;font-family:var(--en);font-size:12px;font-weight:700;color:var(--ok-ink);background:var(--ok-bg);border-radius:999px;padding:2px 9px}
+.doc .ttl{font-size:12.5px;color:var(--page-ink);font-weight:700;margin-bottom:4px}
+.doc .txt{font-size:12.5px;color:var(--ink2);line-height:1.55;max-height:92px;overflow:hidden}
+.empty{padding:26px 20px;color:var(--ink3);font-size:14px}
+.kv{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 16px}
+.kv span{font-size:12px;font-family:var(--en);color:var(--ink2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}.chat{height:460px}}
+@media (max-width:600px){
+  header.top{height:auto;flex-wrap:wrap;gap:8px;padding:10px 16px}
+  .brand{font-size:16px;white-space:nowrap}
+  .pill{display:none}
+  .seg button{padding:6px 10px;font-size:12px;white-space:nowrap}
+  main{padding:20px 16px 48px;gap:16px}
+  .card h2{padding:16px 16px 4px;font-size:16px}
+  .card .sub{padding:0 16px 12px;font-size:12.5px}
+  .log{padding:6px 16px 12px}
+  .chips{padding:0 16px 12px}
+  .composer{padding:12px 16px 16px}
+  .composer input{min-width:0}
+  .composer button{padding:0 14px}
+  .kv{padding:0 16px 12px}
+  .src{padding:8px 16px 16px}
+  .msg{max-width:92%;font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Model Studio <span>RAG Demo</span></div>
+  <div class="pill" id="kbName">knowledge base</div>
+  <div class="spacer"></div>
+  <div class="seg" role="group" aria-label="mode">
+    <button id="modeChat" aria-pressed="true">RAG 답변</button>
+    <button id="modeSearch" aria-pressed="false">검색만</button>
+  </div>
+</header>
+
+<main>
+  <section class="card chat">
+    <div class="bar"></div>
+    <h2>질문</h2>
+    <div class="sub">한국어 질문 → Retrieve(하이브리드 검색 + 리랭크) → qwen-plus 스트리밍 답변</div>
+    <div class="log" id="log">
+      <div class="msg bot">안녕하세요. Model Studio 공식 문서(영어) 39건을 넣은 지식베이스에 질문해 보세요. 검색된 출처는 오른쪽에 함께 표시됩니다.</div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <form class="composer" id="form">
+      <input id="q" placeholder="예: 지식베이스 비용은 어떻게 계산되나요?" autocomplete="off">
+      <button type="submit">전송</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="bar"></div>
+    <h2>검색된 출처</h2>
+    <div class="sub">bailian Retrieve 응답 · score 내림차순</div>
+    <div class="kv" id="kv"></div>
+    <div class="src" id="src"><div class="empty">아직 검색 결과가 없습니다.</div></div>
+  </section>
+</main>
+
+<script>
+const SAMPLES = [
+  "지식베이스 비용은 어떻게 계산되나요?",
+  "RAG 검색 품질을 높이려면 먼저 무엇을 해야 하나요?",
+  "How do I invoke a workflow application through the API?",
+  "임베딩에서 text_type은 언제 쓰나요?",
+  "bl knowledge search 명령어 사용법을 알려주세요"
+];
+const log = document.getElementById('log');
+const src = document.getElementById('src');
+const kv = document.getElementById('kv');
+let mode = 'chat';
+
+document.getElementById('chips').innerHTML = SAMPLES.map(s => `<button class="chip">${s}</button>`).join('');
+document.getElementById('chips').addEventListener('click', e => {
+  if (e.target.classList.contains('chip')) { document.getElementById('q').value = e.target.textContent; document.getElementById('form').requestSubmit(); }
+});
+document.getElementById('modeChat').onclick = () => setMode('chat');
+document.getElementById('modeSearch').onclick = () => setMode('search');
+function setMode(m){ mode = m; document.getElementById('modeChat').setAttribute('aria-pressed', m==='chat'); document.getElementById('modeSearch').setAttribute('aria-pressed', m==='search'); }
+
+fetch('/api/config').then(r=>r.json()).then(c=>{
+  if (c.kb_name) document.getElementById('kbName').textContent = c.kb_name;
+});
+
+function addMsg(cls, text, stage){
+  const el = document.createElement('div');
+  el.className = 'msg ' + cls;
+  if (stage) { const s = document.createElement('div'); s.className='stage'; s.textContent = stage; el.appendChild(s); }
+  const body = document.createElement('div');
+  body.textContent = text;
+  el.appendChild(body);
+  log.appendChild(el); log.scrollTop = log.scrollHeight;
+  return body;
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function md(s){
+  return esc(s)
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>');
+}
+
+function renderDocs(docs){
+  if (!docs || !docs.length) return;
+  src.innerHTML = docs.map((d,i) => `
+    <div class="doc">
+      <div class="hd"><div class="name">${i+1}. ${esc(d.doc_name || d.title || '문서')}</div>
+        ${d.score != null ? `<div class="score">${Number(d.score).toFixed(3)}</div>` : ''}</div>
+      ${d.title ? `<div class="ttl">${esc(d.title)}</div>` : ''}
+      <div class="txt">${esc(d.content)}</div>
+    </div>`).join('');
+}
+
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = document.getElementById('q');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  addMsg('user', q);
+  src.innerHTML = '<div class="empty">검색 중…</div>';
+  kv.innerHTML = '';
+
+  if (mode === 'search') {
+    const r = await fetch('/api/search', {method:'POST', body: JSON.stringify({query:q})});
+    const data = await r.json();
+    if (data.error) { addMsg('err', data.error); return; }
+    renderDocs(data.nodes);
+    kv.innerHTML = `<span>total ${data.total ?? '-'}</span><span>${data.cost_time ?? '-'} ms</span>`;
+    addMsg('bot', `검색 결과 ${data.nodes.length}건 (검색만 모드)`);
+    return;
+  }
+
+  const bot = addMsg('bot', '', 'PLANNING');
+  let answer = '', stage = 'PLANNING';
+  const resp = await fetch('/api/ask', {method:'POST', body: JSON.stringify({messages:[{role:'user', content:[{type:'text', text:q}]}]})});
+  const reader = resp.body.getReader();
+  const dec = new TextDecoder();
+  let buf = '';
+  while (true) {
+    const {value, done} = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, {stream:true});
+    const parts = buf.split('\n\n'); buf = parts.pop();
+    for (const part of parts) {
+      const line = part.split('\n').find(l => l.startsWith('data:'));
+      if (!line) continue;
+      const ev = JSON.parse(line.slice(5));
+      if (ev.type === 'step') {
+        stage = ev.step_change || ev.step || stage;
+        bot.previousSibling.textContent = String(stage).toUpperCase();
+      } else if (ev.type === 'tool_call') {
+        kv.insertAdjacentHTML('beforeend', `<span>${ev.name}</span>`);
+      } else if (ev.type === 'docs') {
+        renderDocs(ev.docs);
+      } else if (ev.type === 'delta') {
+        answer += ev.text; bot.innerHTML = md(answer); log.scrollTop = log.scrollHeight;
+      } else if (ev.type === 'usage') {
+        const u = ev.usage || {};
+        if (u.retrieve_ms != null) kv.insertAdjacentHTML('beforeend', `<span>retrieve ${Number(u.retrieve_ms)} ms</span>`);
+        else kv.insertAdjacentHTML('beforeend', `<span>in ${u.prompt_tokens ?? '-'}</span><span>out ${u.completion_tokens ?? '-'}</span>`);
+      } else if (ev.type === 'error') {
+        addMsg('err', ev.message);
+      }
+    }
+  }
+});
+
+const params = new URLSearchParams(location.search);
+if (params.get('mode') === 'search') setMode('search');
+if (params.get('q')) { document.getElementById('q').value = params.get('q'); document.getElementById('form').requestSubmit(); }
+</script>
+</body>
+</html>

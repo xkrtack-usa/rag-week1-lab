@@ -1,0 +1,15 @@
+[ok] c300_rerank_top5: {"n": 40, "recall@1": 0.95, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.975}
+[ok] c1000_rerank_top5: {"n": 40, "recall@1": 0.975, "recall@3": 0.975, "recall@5": 0.975, "mrr": 0.975}
+[ok] c600_rerank_top20: {"n": 40, "recall@1": 0.95, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.975}
+[ok] c600_norerank_top20: {"n": 40, "recall@1": 0.825, "recall@3": 0.925, "recall@5": 0.925, "mrr": 0.886}
+[ok] c600_topk5: {"n": 40, "recall@1": 0.9, "recall@3": 0.95, "recall@5": 0.95, "mrr": 0.921}
+[ok] c600_topk50: {"n": 40, "recall@1": 0.975, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.983}
+[ok] c600_min005: {"n": 40, "recall@1": 0.95, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.975}
+[ok] c600_topk100: {"n": 40, "recall@1": 0.95, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.971}
+[ok] c600_min010: {"n": 40, "recall@1": 0.95, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.975}
+[ok] c600_dense_only: {"n": 40, "recall@1": 0.95, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.975}
+[ok] c600_min015: {"n": 40, "recall@1": 0.95, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.975}
+[ok] c600_sparse_only: {"n": 40, "recall@1": 0.7, "recall@3": 0.7, "recall@5": 0.725, "mrr": 0.705}
+[ok] c600_rewrite: {"n": 40, "recall@1": 0.95, "recall@3": 1.0, "recall@5": 1.0, "mrr": 0.975}
+
+done: 13/13 ok

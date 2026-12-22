@@ -1,0 +1,64 @@
+[ko01] rank=2 top1=kb15-search-filters score=0.18012812733650208 n=5
+[ko02] rank=1 top1=kb01-rag-optimization score=0.15441842377185822 n=5
+[ko03] rank=1 top1=kb02-multi-turn-chat score=0.16164036095142365 n=5
+[ko04] rank=1 top1=kb03-auto-tag score=0.32213854789733887 n=5
+[ko05] rank=1 top1=kb04-wiki-best-practice score=0.18644650280475616 n=5
+[ko06] rank=1 top1=kb05-knowledge-as-memory score=0.3504907190799713 n=5
+[ko07] rank=1 top1=kb06-dataset-connection score=0.1687430739402771 n=5
+[ko08] rank=1 top1=kb07-data-sync-guide score=0.17070437967777252 n=5
+[ko09] rank=1 top1=kb10-knowledge-base-billing score=0.17057864367961884 n=5
+[ko10] rank=1 top1=kb11-rag-api-overview score=0.18339498341083527 n=5
+[ko11] rank=1 top1=kb12-create-index-api score=0.21089985966682434 n=5
+[ko12] rank=1 top1=kb13-knowledge-search-api score=0.6819032430648804 n=5
+[ko13] rank=2 top1=ag01-agent-application score=0.3041791021823883 n=5
+[ko14] rank=1 top1=kb15-search-filters score=0.28712666034698486 n=5
+[ko15] rank=1 top1=kb16-local-retrieval-rag score=0.559131920337677 n=5
+[ko16] rank=1 top1=kb17-cli-knowledge score=0.26362839341163635 n=5
+[ko17] rank=1 top1=kb18-llamaindex-rag score=0.7072857022285461 n=5
+[ko18] rank=1 top1=kb19-spring-ai-knowledge-base score=0.7145560383796692 n=5
+[ko19] rank=1 top1=md01-embedding score=0.17169134318828583 n=5
+[ko20] rank=1 top1=md02-rerank score=0.4094851016998291 n=5
+[ko21] rank=1 top1=md03-rate-limit score=0.248280331492424 n=5
+[ko22] rank=1 top1=md04-error-code score=0.714880645275116 n=5
+[ko23] rank=1 top1=md05-model-pricing score=0.24909213185310364 n=5
+[ko24] rank=1 top1=md07-streaming score=0.1711352914571762 n=5
+[ko25] rank=1 top1=md08-context-cache score=0.5105835199356079 n=5
+[ko26] rank=1 top1=md10-structured-output score=0.18613103032112122 n=5
+[ko27] rank=1 top1=md13-function-calling score=0.16772381961345673 n=5
+[ko28] rank=1 top1=ag02-file-qa score=0.25213247537612915 n=5
+[ko29] rank=1 top1=ag04-mcp-faq score=0.5209130048751831 n=5
+[ko30] rank=1 top1=ag07-agent-eval-grader score=0.17149411141872406 n=5
+[en01] rank=1 top1=kb01-rag-optimization score=0.39949068427085876 n=5
+[en02] rank=1 top1=kb10-knowledge-base-billing score=0.2386162132024765 n=5
+[en03] rank=1 top1=kb12-create-index-api score=0.6172122359275818 n=5
+[en04] rank=1 top1=md03-rate-limit score=0.2090776115655899 n=5
+[en05] rank=1 top1=md06-text-generation score=0.7056505680084229 n=5
+[en06] rank=1 top1=ag03-workflow-invoke score=0.8116406798362732 n=5
+[en07] rank=1 top1=ag01-agent-application score=0.44504502415657043 n=5
+[en08] rank=1 top1=ag05-managed-agents-quickstart score=0.4205648601055145 n=5
+[en09] rank=1 top1=ag06-cli-finetune score=0.5817936658859253 n=5
+[en10] rank=1 top1=md09-deep-thinking score=0.17503221333026886 n=5
+{
+  "all": {
+    "n": 40,
+    "recall@1": 0.95,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.975
+  },
+  "en": {
+    "n": 10,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0
+  },
+  "ko": {
+    "n": 30,
+    "recall@1": 0.933,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.967
+  }
+}
+saved /Users/alibaba/Documents/Qoder/2026-12-18/854f1b74/eval/results/c600_rerank_top5.json
